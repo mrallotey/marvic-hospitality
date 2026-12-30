@@ -11,7 +11,7 @@ const schema=z.object({
   checkIn:z.iso.date(),
   checkOut:z.iso.date(),
   guests:z.number().int().min(1).max(8),
-  momoReference:z.string().trim().max(100).optional()
+  paymentMethod:z.enum(["MOBILE_MONEY","CASH"]).default("MOBILE_MONEY"),\n  momoReference:z.string().trim().max(100).optional()
 });
 export async function POST(req:NextRequest) {
   const parsed=schema.safeParse(await req.json().catch(()=>null));
@@ -28,7 +28,7 @@ export async function POST(req:NextRequest) {
         where:{id:input.roomId},
         include:{category:true,bookings:{where:{
           checkIn:{lt:checkOut},checkOut:{gt:checkIn},
-          OR:[{status:{in:["CONFIRMED","CHECKED_IN"]}},{status:"PENDING_PAYMENT",holdExpiresAt:{gt:now}}]
+          OR:[{status:{in:["CONFIRMED","CHECKED_IN"]}},{status:"PENDING_PAYMENT",OR:[{holdExpiresAt:null},{holdExpiresAt:{gt:now}}]}]
         },select:{id:true}}}
       });
       if(!room||!room.category.active||["MAINTENANCE","OUT_OF_SERVICE"].includes(room.status)) throw new Error("ROOM_UNAVAILABLE");
@@ -44,13 +44,13 @@ export async function POST(req:NextRequest) {
       const created=await tx.booking.create({data:{
         bookingCode:code,guestId:guest.id,roomId:room.id,checkIn,checkOut,guests:input.guests,
         nightlyRate,totalAmount:total,status:"PENDING_PAYMENT",
-        holdExpiresAt:new Date(Date.now()+15*60*1000)
+        holdExpiresAt:input.paymentMethod==="CASH"?null:new Date(Date.now()+15*60*1000)
       }});
-      await tx.payment.create({data:{bookingId:created.id,amount:total,method:"MOBILE_MONEY",reference:input.momoReference||null,status:"PENDING"}});
+      await tx.payment.create({data:{bookingId:created.id,amount:total,method:input.paymentMethod,reference:input.paymentMethod==="MOBILE_MONEY"?(input.momoReference||null):"PAY ON ARRIVAL",status:"PENDING"}});
       return {bookingCode:code,roomNumber:room.roomNumber,roomName:room.category.name,nightlyRate:nightlyRate.toString(),totalAmount:total.toString(),currency:"GHS",holdExpiresAt:created.holdExpiresAt};
     },{isolationLevel:"Serializable"});
     try{const recipients=await prisma.user.findMany({where:{active:true},select:{id:true}});if(recipients.length)await prisma.notification.createMany({data:recipients.map(user=>({recipientId:user.id,title:"New booking request",message:booking.bookingCode+" · "+booking.roomName+" / Room "+booking.roomNumber+" · "+input.fullName+" · Payment awaiting verification"}))});}catch(notificationError){console.error("Booking notification delivery failed",notificationError);}
-    return NextResponse.json({ok:true,...booking,message:"Your selected room is temporarily held. The guesthouse must verify the Mobile Money payment before confirming your reservation."},{status:201});
+    return NextResponse.json({ok:true,...booking,message:input.paymentMethod==="CASH"?"Your room request is recorded. Please pay cash at the guesthouse; staff will confirm the reservation after receiving payment.":"Your selected room is temporarily held for 15 minutes. The guesthouse must verify the Mobile Money payment before confirming your reservation."},{status:201});
   } catch(error) {
     if(error instanceof Error&&(error.message==="ROOM_UNAVAILABLE"||error.message==="ROOM_ALREADY_BOOKED"))
       return NextResponse.json({error:"That room is no longer available for those dates. Please check availability and select another room."},{status:409});
