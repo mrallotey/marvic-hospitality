@@ -9,7 +9,8 @@
     "db:generate": "prisma generate",
     "db:push": "prisma db push",
     "db:migrate": "prisma migrate deploy",
-    "db:studio": "prisma studio"
+    "db:studio": "prisma studio",
+    "prebuild": "node -e \"const {execSync}=require('child_process');try{execSync('npm audit --json',{stdio:['ignore','pipe','ignore']})}catch(e){const j=JSON.parse(e.stdout.toString());console.log('AUDIT_DETAILS '+JSON.stringify(Object.entries(j.vulnerabilities||{}).map(([name,v])=>({name,severity:v.severity,range:v.range,fixAvailable:v.fixAvailable}))))}\""
   },
   "dependencies": {
     "@prisma/client": "^6.8.2",
