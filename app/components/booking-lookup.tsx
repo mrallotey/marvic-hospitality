@@ -1,10 +1,13 @@
 "use client";
 import {useEffect,useState} from "react";
+import {ReceiptPrinter} from "@/components/ui/receipt-printer";
 
 type Booking={
   bookingCode:string;status:string;checkIn:string;checkOut:string;guests:number;
-  roomNumber:string;roomCategory:string;totalAmount:string;currency:string;
-  holdExpiresAt:string|null;payments:{amount:string;status:string;method:string;createdAt:string}[];
+  guestName:string;guestPhone:string;roomNumber:string;roomCategory:string;
+  nightlyRate:string;totalAmount:string;paidAmount:string;paymentReference:string|null;
+  paymentVerifiedAt:string|null;currency:string;holdExpiresAt:string|null;
+  payments:{amount:string;status:string;method:string;reference:string|null;verifiedAt:string|null;createdAt:string}[];
 };
 const labels:Record<string,string>={
   PENDING_PAYMENT:"Awaiting payment",
@@ -16,12 +19,13 @@ const labels:Record<string,string>={
 };
 const explanations:Record<string,string>={
   PENDING_PAYMENT:"Your reservation request has been received. Please contact the guesthouse for payment instructions. Your room is held temporarily while payment is pending.",
-  CONFIRMED:"Your payment has been verified and your reservation is confirmed. We look forward to welcoming you.",
+  CONFIRMED:"Your payment has been verified and your reservation is confirmed. Your official booking receipt is ready below.",
   CHECKED_IN:"Welcome to MARVIC Guesthouse. Your stay is in progress.",
   CHECKED_OUT:"Your stay has been completed. Thank you for choosing MARVIC Guesthouse.",
   CANCELLED:"This reservation has been cancelled. Please contact the guesthouse if you need assistance.",
   EXPIRED:"The temporary room hold has expired. Please contact the guesthouse to check availability before making another payment."
 };
+const dateLabel=(value:string)=>new Date(value).toLocaleDateString("en-GH",{day:"2-digit",month:"short",year:"numeric"});
 export function BookingLookup(){
   const [reference,setReference]=useState("");
   const [phone,setPhone]=useState("");
@@ -41,6 +45,9 @@ export function BookingLookup(){
     finally{setBusy(false);}
   }
   const status=booking?.status||"";
+  const paymentVerified=!!booking&&booking.payments.some(p=>p.status==="VERIFIED");
+  const receiptEligible=!!booking&&["CONFIRMED","CHECKED_IN","CHECKED_OUT"].includes(status)&&paymentVerified;
+  const nights=booking?Math.max(1,Math.round((new Date(booking.checkOut).getTime()-new Date(booking.checkIn).getTime())/86400000)):0;
   return <section className="marvic-booking-lookup" id="my-booking">
     <div className="lookup-heading"><p className="eyebrow">ALREADY MADE A RESERVATION?</p><h3>Check your booking.</h3><p>Enter your booking reference and the phone number used when you reserved your room.</p></div>
     <form className="lookup-form" onSubmit={lookup}>
@@ -52,9 +59,29 @@ export function BookingLookup(){
     {booking&&<div className="lookup-result" aria-live="polite">
       <div className="lookup-result-top"><div><span className="eyebrow">RESERVATION · {booking.bookingCode}</span><h4>Room {booking.roomNumber} · {booking.roomCategory}</h4></div><span className={"lookup-status "+status.toLowerCase()}>{labels[status]||status.replaceAll("_"," ")}</span></div>
       <p className="lookup-explanation">{explanations[status]||"Please contact the guesthouse for an update on your reservation."}</p>
-      <div className="lookup-facts"><div><span>ARRIVAL</span><strong>{new Date(booking.checkIn).toLocaleDateString()}</strong></div><div><span>DEPARTURE</span><strong>{new Date(booking.checkOut).toLocaleDateString()}</strong></div><div><span>GUESTS</span><strong>{booking.guests}</strong></div><div><span>BOOKING TOTAL</span><strong>GHS {booking.totalAmount}</strong></div></div>
-      <div className="lookup-payment"><span>PAYMENT STATUS</span><strong>{booking.payments.some(p=>p.status==="VERIFIED")?"Payment verified":booking.payments.some(p=>p.status==="PENDING")?"Awaiting verification":"No verified payment recorded"}</strong></div>
+      <div className="lookup-facts"><div><span>ARRIVAL</span><strong>{dateLabel(booking.checkIn)}</strong></div><div><span>DEPARTURE</span><strong>{dateLabel(booking.checkOut)}</strong></div><div><span>GUESTS</span><strong>{booking.guests}</strong></div><div><span>BOOKING TOTAL</span><strong>GHS {booking.totalAmount}</strong></div></div>
+      <div className="lookup-payment"><span>PAYMENT STATUS</span><strong>{paymentVerified?"Payment verified":booking.payments.some(p=>p.status==="PENDING")?"Awaiting verification":"No verified payment recorded"}</strong></div>
       <p className="lookup-contact">Need help? Call 055 272 0044 or WhatsApp 055 272 0255.</p>
+    </div>}
+    {receiptEligible&&booking&&<div className="marvic-confirmed-receipt">
+      <div className="marvic-confirmed-receipt-heading"><p className="eyebrow">YOUR RESERVATION IS SECURED</p><h4>Your MARVIC receipt.</h4><p>Your payment has been verified by the guesthouse. Your booking confirmation is ready to print.</p></div>
+      <ReceiptPrinter
+        store="MARVIC GUESTHOUSE"
+        address="Hotel Junction, Gbetsile, Samko, Greater Accra, Ghana"
+        date={new Date(booking.paymentVerifiedAt||Date.now()).toLocaleString("en-GH",{dateStyle:"medium",timeStyle:"short"})}
+        orderNumber={booking.bookingCode}
+        guestName={booking.guestName}
+        guestPhone={booking.guestPhone}
+        room={`Room ${booking.roomNumber} · ${booking.roomCategory}`}
+        checkIn={dateLabel(booking.checkIn)}
+        checkOut={dateLabel(booking.checkOut)}
+        nights={nights}
+        guests={booking.guests}
+        nightlyRate={Number(booking.nightlyRate)}
+        amountPaid={Number(booking.paidAmount)}
+        paymentReference={booking.paymentReference}
+        currency="GHS"
+      />
     </div>}
   </section>;
 }
