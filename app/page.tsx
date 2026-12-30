@@ -69,7 +69,7 @@ export default function Home() {
 
     <section className="rate-section">
       <div><p className="eyebrow">A SIMPLE WAY TO STAY</p><h2>Comfort, with<br/><em>clarity.</em></h2></div>
-      <div className="rate-list"><div><span>ROOM RATE</span><strong>GHS 200 <small>/ night</small></strong></div><div><span>ROOM RATE</span><strong>GHS 250 <small>/ night</small></strong></div><p>Room categories and bed details will be confirmed with the guesthouse before live reservations are enabled.</p></div>
+      <div className="rate-list"><div><span>ROOM RATE</span><strong>GHS 200 <small>/ night</small></strong></div><div><span>ROOM RATE</span><strong>GHS 250 <small>/ night</small></strong></div><p>Ten individually bookable rooms, with five at each rate. Select your room, check your dates and submit your details to request a reservation.</p></div>
     </section>
 
     <section className="location-section" id="location"><div><p className="eyebrow">YOUR NEXT STOP</p><h2>Find your way<br/><em>to MARVIC.</em></h2><p>Gbetsile, Samko, Greater Accra, Ghana</p></div><a className="primary-link" href="https://www.google.com/maps/search/?api=1&query=MARVIC+Guesthouse+Gbetsile+Ghana" target="_blank" rel="noreferrer">Get directions <span>↗</span></a></section>
