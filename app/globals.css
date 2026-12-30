@@ -780,3 +780,38 @@ body:has(.marvic-redesign)::-webkit-scrollbar{
   width:0;
   height:0;
 }
+
+
+/* Guest booking status lookup */
+.marvic-redesign .marvic-booking-lookup{
+  margin:34px 0 0;padding:34px clamp(18px,3vw,42px);
+  background:var(--surface);border:1px solid var(--line);border-radius:18px;
+}
+.marvic-redesign .lookup-heading{max-width:620px}
+.marvic-redesign .lookup-heading h3{font-family:var(--font-display,inherit);font-size:clamp(26px,3vw,38px);margin:7px 0 8px}
+.marvic-redesign .lookup-heading>p:last-child{color:var(--muted);font-size:14px;line-height:1.7;margin:0}
+.marvic-redesign .lookup-form{display:grid;grid-template-columns:1fr 1fr auto;align-items:end;gap:12px;margin-top:23px}
+.marvic-redesign .lookup-form label{display:grid;gap:7px;font-size:10px;letter-spacing:.09em;color:var(--muted)}
+.marvic-redesign .lookup-form input{width:100%;min-height:48px;padding:0 13px;border:1px solid var(--line);border-radius:7px;background:var(--background);color:var(--foreground);font:inherit;font-size:14px}
+.marvic-redesign .lookup-form button{min-height:48px;padding:0 19px;border:0;border-radius:7px;background:var(--marvic-maroon);color:#fff;font:inherit;font-size:13px;cursor:pointer}
+.marvic-redesign .lookup-form button:disabled{opacity:.6;cursor:wait}
+.marvic-redesign .lookup-error{color:#a12f37;font-size:13px;margin:14px 0 0}
+.marvic-redesign .lookup-result{margin-top:22px;padding:22px;border:1px solid var(--line);border-radius:12px;background:var(--background)}
+.marvic-redesign .lookup-result-top{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.marvic-redesign .lookup-result-top h4{font-size:19px;margin:6px 0 0}
+.marvic-redesign .lookup-status{padding:7px 11px;border-radius:30px;background:rgba(160,125,65,.13);color:var(--marvic-maroon);font-size:11px;font-weight:700;white-space:nowrap}
+.marvic-redesign .lookup-status.confirmed,.marvic-redesign .lookup-status.checked_in{background:rgba(38,125,83,.12);color:#287c53}
+.marvic-redesign .lookup-status.cancelled,.marvic-redesign .lookup-status.expired{background:rgba(170,55,55,.11);color:#a73535}
+.marvic-redesign .lookup-explanation{font-size:13px;line-height:1.7;color:var(--muted);margin:15px 0}
+.marvic-redesign .lookup-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.marvic-redesign .lookup-facts div{display:grid;gap:5px}
+.marvic-redesign .lookup-facts span,.marvic-redesign .lookup-payment span{font-size:9px;letter-spacing:.1em;color:var(--muted)}
+.marvic-redesign .lookup-facts strong,.marvic-redesign .lookup-payment strong{font-size:12px}
+.marvic-redesign .lookup-payment{display:flex;justify-content:space-between;gap:12px;padding-top:14px}
+.marvic-redesign .lookup-contact{font-size:11px;color:var(--muted);margin:15px 0 0}
+@media(max-width:760px){
+ .marvic-redesign .marvic-booking-lookup{padding:23px 16px;margin-top:25px}
+ .marvic-redesign .lookup-form{grid-template-columns:1fr}
+ .marvic-redesign .lookup-facts{grid-template-columns:1fr 1fr}
+ .marvic-redesign .lookup-result-top{align-items:flex-start;flex-direction:column}
+}
