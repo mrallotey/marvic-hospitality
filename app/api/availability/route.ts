@@ -11,7 +11,20 @@ export async function GET(req:NextRequest) {
   if(end<=start) return NextResponse.json({error:"Departure must be after arrival."},{status:400});
   const now=new Date();
   await prisma.booking.updateMany({where:{status:"PENDING_PAYMENT",holdExpiresAt:{lt:now}},data:{status:"EXPIRED"}});
-  const categories=await prisma.roomCategory.findMany({where:{active:true},include:{rooms:{where:{status:"AVAILABLE"},select:{id:true,roomNumber:true,bookings:{where:{checkIn:{lt:end},checkOut:{gt:start},OR:[{status:{in:["CONFIRMED","CHECKED_IN"]}},{status:"PENDING_PAYMENT",holdExpiresAt:{gt:now}}]},select:{id:true}}}}}});
-  const available=categories.map(c=>({...c,rooms:c.rooms.filter(r=>r.bookings.length===0).map(({bookings,...room})=>room)})).filter(c=>c.rooms.length>0).map(c=>({id:c.id,name:c.name,description:c.description,nightlyRate:c.nightlyRate.toString(),availableRooms:c.rooms.length}));
-  return NextResponse.json({checkIn:parsed.data.checkIn,checkOut:parsed.data.checkOut,categories:available});
+  const rooms=await prisma.room.findMany({
+    where:{category:{active:true},status:{notIn:["MAINTENANCE","OUT_OF_SERVICE"]}},
+    include:{
+      category:{select:{id:true,name:true,description:true,nightlyRate:true,bedType:true}},
+      bookings:{where:{
+        checkIn:{lt:end},checkOut:{gt:start},
+        OR:[{status:{in:["CONFIRMED","CHECKED_IN"]}},{status:"PENDING_PAYMENT",holdExpiresAt:{gt:now}}]
+      },select:{id:true}}
+    },
+    orderBy:{roomNumber:"asc"}
+  });
+  const availableRooms=rooms.filter(room=>room.bookings.length===0).map(({bookings,...room})=>({
+    id:room.id,roomNumber:room.roomNumber,description:room.description,imageUrl:room.imageUrl,amenities:room.amenities,
+    category:{...room.category,nightlyRate:room.category.nightlyRate.toString()}
+  }));
+  return NextResponse.json({checkIn:parsed.data.checkIn,checkOut:parsed.data.checkOut,rooms:availableRooms},{headers:{"Cache-Control":"no-store"}});
 }
