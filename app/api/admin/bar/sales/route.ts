@@ -21,10 +21,10 @@ export async function POST(req:NextRequest){
     const lineTotal=product.sellingPrice.mul(quantity);subtotal=subtotal.add(lineTotal);
     await tx.barProduct.update({where:{id:product.id},data:{stockQty:{decrement:quantity}}});
     lines.push({productId:product.id,quantity,unitPrice:product.sellingPrice,lineTotal});
-    await tx.stockMovement.create({data:{productId:product.id,movement:"SALE",quantity:quantity.neg(),referenceId:product.id,createdBy:s.sub}});
    }
    const receipt="MB-"+Date.now().toString(36).toUpperCase()+"-"+randomBytes(2).toString("hex").toUpperCase();
    const created=await tx.barSale.create({data:{receiptNumber:receipt,cashierId:s.sub,shiftId:shift.id,subtotal,total:subtotal,paymentMethod:p.data.paymentMethod,items:{create:lines}}});
+   for(const line of lines)await tx.stockMovement.create({data:{productId:line.productId,movement:"SALE",quantity:line.quantity.neg(),referenceId:created.id,createdBy:s.sub}});
    await tx.auditEvent.create({data:{userId:s.sub,action:"CREATE",entityType:"BAR_SALE",entityId:created.id}});
    return {receiptNumber:receipt,total:subtotal.toString(),currency:"GHS",items:lines.length};
   },{isolationLevel:"Serializable"});
