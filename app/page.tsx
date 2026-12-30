@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { ThemeToggle } from "./components/theme-toggle";
 import { BookingWidget } from "./components/booking-widget";
+import { GuestAssistant } from "./components/guest-assistant";
 
 const welcomeCopy = "A welcoming place to pause, settle in and feel at home. Discover considered comfort at MARVIC Guesthouse.";
 
@@ -144,5 +145,6 @@ export default function Home() {
       <div className="footer-column"><span>CONTACT & SOCIAL</span><a href="tel:+233552720044">📞 055 272 0044</a><a href="tel:+233552720255">📞 055 272 0255</a><a href="mailto:marvicguesthouse@gmail.com">✉️ Email MARVIC</a><a href="https://wa.me/233552720255?text=Hello%20MARVIC%20Guesthouse%2C%20I%27d%20like%20to%20enquire%20about%20a%20room." target="_blank" rel="noreferrer">🟢 WhatsApp us</a><a href="#reserve">🛏️ Book your stay ↗</a></div>
       <div className="footer-bottom"><span>© {new Date().getFullYear()} MARVIC Guesthouse. All rights reserved.</span><a href="#top" onClick={e=>{e.preventDefault();window.scrollTo({top:0,behavior:"smooth"});}}>Back to top ↑</a></div>
     </footer>
+    <GuestAssistant/>
   </main>;
 }
