@@ -34,6 +34,6 @@ export default function RoomsPage(){
    </form>
   </div>
   {message&&<p className="module-message" role="status">{message}</p>}
-  <section className="admin-panel module-panel"><div className="panel-heading"><div><span className="eyebrow">EDITABLE NIGHTLY PRICES</span><h3>Room category rates</h3></div></div><div className="category-rate-list">{categories.map(c=><label key={c.id}>{c.name}<input type="number" min="1" step="1" defaultValue={c.nightlyRate} onBlur={e=>{if(Number(e.target.value)!==Number(c.nightlyRate))patch({action:"updateCategory",id:c.id,nightlyRate:Number(e.target.value)});}}/></label>)}</div></section>
+  <section className="admin-panel module-panel"><div className="panel-heading"><div><span className="eyebrow">CATEGORY DEFAULTS</span><h3>Default rates for new rooms</h3><p className="panel-note">Each room has its own editable nightly price above. These category rates are only defaults for rooms added later.</p></div></div><div className="category-rate-list">{categories.map(c=><label key={c.id}>{c.name}<input type="number" min="1" step="1" defaultValue={c.nightlyRate} onBlur={e=>{if(Number(e.target.value)!==Number(c.nightlyRate))patch({action:"updateCategory",id:c.id,nightlyRate:Number(e.target.value)});}}/></label>)}</div></section>
  </section></main>;
 }
