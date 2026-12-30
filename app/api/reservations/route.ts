@@ -49,6 +49,8 @@ export async function POST(req:NextRequest) {
       await tx.payment.create({data:{bookingId:created.id,amount:total,method:"MOBILE_MONEY",reference:input.momoReference||null,status:"PENDING"}});
       return {bookingCode:code,roomNumber:room.roomNumber,roomName:room.category.name,nightlyRate:nightlyRate.toString(),totalAmount:total.toString(),currency:"GHS",holdExpiresAt:created.holdExpiresAt};
     },{isolationLevel:"Serializable"});
+    const recipients=await prisma.user.findMany({where:{active:true},select:{id:true}});
+    if(recipients.length)await prisma.notification.createMany({data:recipients.map(user=>({recipientId:user.id,title:"New booking request",message:booking.bookingCode+" · "+booking.roomName+" / Room "+booking.roomNumber+" · "+input.fullName+" · Payment awaiting verification"}))});
     return NextResponse.json({ok:true,...booking,message:"Your selected room is temporarily held. The guesthouse must verify the Mobile Money payment before confirming your reservation."},{status:201});
   } catch(error) {
     if(error instanceof Error&&(error.message==="ROOM_UNAVAILABLE"||error.message==="ROOM_ALREADY_BOOKED"))
