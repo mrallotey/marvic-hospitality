@@ -8,8 +8,8 @@ const schema=z.object({
   phone:z.string().trim().min(7).max(30),
   email:z.string().trim().email().max(254).optional().or(z.literal("")),
   roomCategoryId:z.string().min(1),
-  checkIn:z.string().date(),
-  checkOut:z.string().date(),
+  checkIn:z.iso.date(),
+  checkOut:z.iso.date(),
   guests:z.number().int().min(1).max(8),
   momoReference:z.string().trim().max(100).optional()
 });
