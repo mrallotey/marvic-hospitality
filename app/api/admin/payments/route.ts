@@ -2,7 +2,7 @@ import {NextRequest,NextResponse} from "next/server";
 import {z} from "zod";
 import {prisma} from "@/app/lib/prisma";
 import {readSession} from "@/app/lib/session";
-const roles=["OWNER","MANAGER","ACCOUNTANT","DEVELOPER"];
+const roles=["OWNER","MANAGER","RECEPTION","CASHIER","ACCOUNTANT","DEVELOPER"];
 export async function GET(){
  const session=await readSession();if(!session||!roles.includes(session.role))return NextResponse.json({error:"Unauthorised"},{status:403});
  const payments=await prisma.payment.findMany({include:{booking:{include:{guest:true,room:{include:{category:true}}}}},orderBy:{createdAt:"desc"},take:100});
