@@ -3,7 +3,7 @@ import {AdminSidebar} from "../../components/admin-sidebar";
 import {useEffect,useState} from "react";
 import {ThemeToggle} from "../../components/theme-toggle";
 type Category={id:string;name:string;nightlyRate:string;bedType?:string|null;description?:string|null};
-type Room={id:string;roomNumber:string;status:string;description?:string|null;imageUrl?:string|null;amenities?:string[];category:Category};
+type Room={id:string;roomNumber:string;status:string;nightlyRate?:string|null;description?:string|null;imageUrl?:string|null;amenities?:string[];category:Category};
 export default function RoomsPage(){
  const [categories,setCategories]=useState<Category[]>([]);const [rooms,setRooms]=useState<Room[]>([]);const [name,setName]=useState("");const [rate,setRate]=useState("200");const [bed,setBed]=useState("");const [room,setRoom]=useState("");const [cat,setCat]=useState("");const [message,setMessage]=useState("");
  async function load(){const r=await fetch("/api/admin/rooms",{cache:"no-store"});if(r.ok){const d=await r.json();setCategories(d.categories);setRooms(d.rooms);}}
@@ -16,7 +16,8 @@ export default function RoomsPage(){
   <section className="admin-panel module-panel"><div className="panel-heading"><div><span className="eyebrow">PROPERTY INVENTORY</span><h3>{rooms.length} of 10 rooms configured</h3></div><span className="status-pill verified">10 ROOM PLAN</span></div>
    <div className="room-admin-grid">{rooms.map(r=><article className="room-admin-item room-editor" key={r.id}>
     {r.imageUrl?<img className="room-admin-image" src={r.imageUrl} alt={`Room ${r.roomNumber}`}/>:<div className="room-admin-placeholder">ROOM {r.roomNumber}<small>PHOTO NOT ADDED</small></div>}
-    <strong>Room {r.roomNumber}</strong><span>{r.category.name}</span><small>GHS {r.category.nightlyRate} per night · {r.status}</small>
+    <strong>Room {r.roomNumber}</strong><span>{r.category.name}</span><small>GHS {r.nightlyRate||r.category.nightlyRate} per night · {r.status}</small>
+    <label>Nightly price (GHS)<input type="number" min="1" step="1" defaultValue={r.nightlyRate||r.category.nightlyRate} onBlur={e=>{if(Number(e.target.value)!==Number(r.nightlyRate||r.category.nightlyRate))patch({action:"updateRoom",id:r.id,nightlyRate:Number(e.target.value)});}}/></label>
     <label>Rate category<select value={r.category.id} onChange={e=>patch({action:"updateRoom",id:r.id,categoryId:e.target.value})}>{categories.map(c=><option key={c.id} value={c.id}>{c.name} · GHS {c.nightlyRate}</option>)}</select></label>
     <label>Public room description<textarea defaultValue={r.description||""} placeholder="Describe the room for guests…" onBlur={e=>{if(e.target.value!==(r.description||""))patch({action:"updateRoom",id:r.id,description:e.target.value});}}/></label>
     <label>Photograph URL<input type="url" defaultValue={r.imageUrl||""} placeholder="https://…" onBlur={e=>{if(e.target.value!==(r.imageUrl||""))patch({action:"updateRoom",id:r.id,imageUrl:e.target.value});}}/></label>
