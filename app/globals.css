@@ -263,3 +263,39 @@
 @media(hover:hover){.marvic-proof-strip:hover .marvic-proof-track{animation-play-state:paused;}}
 @media(max-width:760px){.marvic-proof-strip{padding:22px 0}.marvic-proof-group{gap:16px;padding-right:32px}.marvic-proof-group>div{min-width:220px;gap:10px}.marvic-proof-group>i{height:26px}.marvic-proof-group strong{font-size:24px}.marvic-proof-group span{font-size:7px}}
 @media(prefers-reduced-motion:reduce){.marvic-proof-track{animation:none;transform:none}.marvic-proof-group:nth-child(2){display:none}.marvic-proof-group{width:100%;justify-content:space-around;padding:0 16px;gap:8px}.marvic-proof-group>div{min-width:0;flex-direction:column;gap:5px;text-align:center}}
+
+
+/* MARVIC editorial motion system: cinematic, restrained and accessible. */
+.marvic-redesign .hero-copy{animation:marvic-copy-arrive .95s cubic-bezier(.2,.7,.2,1) both}
+.marvic-redesign .hero-visual{overflow:hidden;transform:translateZ(0);animation:marvic-visual-arrive 1.15s cubic-bezier(.2,.7,.2,1) both}
+.marvic-redesign .hero-visual:before{content:"";position:absolute;inset:0;z-index:0;background:inherit;background-size:cover;background-position:center;animation:marvic-hero-image-breathe 24s ease-in-out infinite alternate;will-change:transform}
+.marvic-redesign .hero-visual>*{z-index:1}
+.marvic-redesign .hero-visual .visual-shade{z-index:1}
+.marvic-redesign .hero-visual .visual-caption,.marvic-redesign .hero-visual .visual-stamp{z-index:2}
+.marvic-redesign .hero-note{animation:marvic-copy-arrive 1s .25s both}
+.marvic-redesign .hero-index{animation:marvic-copy-arrive 1s .4s both}
+@keyframes marvic-copy-arrive{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes marvic-visual-arrive{from{opacity:0;clip-path:inset(5% 0 0 5%)}to{opacity:1;clip-path:inset(0)}}
+@keyframes marvic-hero-image-breathe{from{transform:scale(1)}to{transform:scale(1.09)}}
+.marvic-redesign .marvic-section-heading,.marvic-redesign .marvic-booking-intro,.marvic-redesign .experience-copy,.marvic-redesign .contact-lead{transition:opacity .4s ease}
+.marvic-redesign .marvic-rate-card{will-change:transform}
+.marvic-redesign .marvic-rate-card>a,.marvic-redesign .contact-details article>a,.marvic-redesign .footer-column>a{transition:color .25s ease,transform .25s ease}
+.marvic-redesign .marvic-rate-card>a:hover,.marvic-redesign .contact-details article>a:hover,.marvic-redesign .footer-column>a:hover{transform:translateX(4px)}
+@supports (animation-timeline:view()){
+ .marvic-redesign .marvic-rate-card{animation:marvic-card-arrive linear both;animation-timeline:view();animation-range:entry 0% cover 32%}
+ .marvic-redesign .experience-image{animation:marvic-photo-arrive linear both;animation-timeline:view();animation-range:entry 0% cover 42%}
+ .marvic-redesign .contact-details article{animation:marvic-detail-arrive linear both;animation-timeline:view();animation-range:entry 0% cover 24%}
+ .marvic-redesign .marvic-final-cta>div,.marvic-redesign .marvic-final-cta>.primary-link{animation:marvic-card-arrive linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
+}
+@keyframes marvic-card-arrive{from{opacity:.35;transform:translateY(32px)}to{opacity:1;transform:translateY(0)}}
+@keyframes marvic-photo-arrive{from{opacity:.55;transform:translateY(38px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes marvic-detail-arrive{from{opacity:.45;transform:translateX(18px)}to{opacity:1;transform:translateX(0)}}
+@media(prefers-reduced-motion:reduce){
+ .marvic-redesign .hero-copy,.marvic-redesign .hero-visual,.marvic-redesign .hero-note,.marvic-redesign .hero-index{animation:none!important;clip-path:none!important}
+ .marvic-redesign .hero-visual:before{animation:none!important}
+ .marvic-redesign .marvic-rate-card,.marvic-redesign .experience-image,.marvic-redesign .contact-details article,.marvic-redesign .marvic-final-cta>div,.marvic-redesign .marvic-final-cta>.primary-link{animation:none!important;transform:none!important;opacity:1!important}
+}
+@media(max-width:760px){
+ .marvic-redesign .hero-visual:before{animation-duration:30s}
+ .marvic-redesign .marvic-rate-card:hover{transform:none}
+}
