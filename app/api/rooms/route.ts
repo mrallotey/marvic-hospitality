@@ -13,6 +13,7 @@ export async function GET(){
     description:room.description,
     imageUrl:room.imageUrl,
     amenities:room.amenities,
+    nightlyRate:(room.nightlyRate??room.category.nightlyRate).toString(),
     category:{...room.category,nightlyRate:room.category.nightlyRate.toString()}
   }))},{headers:{"Cache-Control":"no-store"}});
 }
