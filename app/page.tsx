@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { ThemeToggle } from "./components/theme-toggle";
 import { BookingWidget } from "./components/booking-widget";
 import { GuestAssistant } from "./components/guest-assistant";
+import { BookingLookup } from "./components/booking-lookup";
 
 const welcomeCopy = "A welcoming place to pause, settle in and feel at home. Discover considered comfort at MARVIC Guesthouse.";
 
@@ -121,6 +122,7 @@ export default function Home() {
       </div>
       <div className="marvic-booking-intro marvic-motion-reveal"><div><p className="eyebrow">YOUR STAY STARTS HERE</p><h3>Check dates.<br/><em>Select your room.</em></h3></div><p>Choose your arrival and departure dates to see the individual rooms available for your visit. Then send your details to request a reservation.</p></div>
       <BookingWidget/>
+      <BookingLookup/>
     </section>
 
     <section className="marvic-experience" aria-label="The MARVIC experience">
