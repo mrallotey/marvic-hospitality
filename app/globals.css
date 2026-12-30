@@ -699,3 +699,23 @@ html.marvic-motion-ready .marvic-redesign .marvic-motion-reveal.is-visible{
   .marvic-redesign .booking-fields button { grid-column: 1; }
   .marvic-redesign .marvic-footer { grid-template-columns: 1fr 1fr; }
 }
+
+
+/* Keep only the appearance switch anchored while the page scrolls. */
+.marvic-redesign .header-actions > .theme-switch{
+  position:fixed;
+  top:14px;
+  right:16px;
+  z-index:1001;
+  background:var(--surface);
+  box-shadow:0 5px 22px rgba(0,0,0,.12);
+  border-color:var(--line);
+}
+.marvic-redesign .header-actions > .nav-book{margin-right:112px}
+@media(max-width:760px){
+  .marvic-redesign .header-actions > .theme-switch{
+    top:12px;
+    right:12px;
+  }
+  .marvic-redesign .header-actions > .nav-book{margin-right:0}
+}
