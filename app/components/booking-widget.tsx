@@ -14,7 +14,7 @@ export function BookingWidget(){
   useEffect(()=>{fetch("/api/rooms",{cache:"no-store"}).then(r=>r.json()).then(d=>setRooms(d.rooms||[])).catch(()=>setNotice("Room details could not be loaded. Please refresh or contact the guesthouse."));},[]);
   const selectedRoom=rooms.find(r=>r.id===selectedRoomId);
   async function search(){
-    setNotice("");setBookingCode("");setConfirmedRoom("");setSelectedRoomId("");setAvailableIds([]);
+    setNotice("");setBookingCode("");setConfirmedRoom("");setSelectedRoomId("");setAvailableIds(null);
     if(!checkIn||!checkOut||new Date(checkOut)<=new Date(checkIn)){setNotice("Choose a valid arrival and departure date.");return;}
     try{
       const res=await fetch(`/api/availability?checkIn=${checkIn}&checkOut=${checkOut}`,{cache:"no-store"});
@@ -38,8 +38,8 @@ export function BookingWidget(){
   return <section className="booking-wrap" id="reserve">
     <div className="booking-heading"><span>MAKE IT YOURS</span><strong>Find your stay</strong></div>
     <div className="booking-fields">
-      <label>ARRIVAL<input type="date" value={checkIn} min={new Date().toISOString().slice(0,10)} onChange={e=>setCheckIn(e.target.value)}/></label>
-      <label>DEPARTURE<input type="date" value={checkOut} min={checkIn||new Date().toISOString().slice(0,10)} onChange={e=>setCheckOut(e.target.value)}/></label>
+      <label>ARRIVAL<input type="date" value={checkIn} min={new Date().toISOString().slice(0,10)} onChange={e=>{setCheckIn(e.target.value);setAvailableIds(null);setSelectedRoomId("");}}/></label>
+      <label>DEPARTURE<input type="date" value={checkOut} min={checkIn||new Date().toISOString().slice(0,10)} onChange={e=>{setCheckOut(e.target.value);setAvailableIds(null);setSelectedRoomId("");}}/></label>
       <label>GUESTS<select value={guests} onChange={e=>setGuests(e.target.value)}><option value="1">1 guest</option><option value="2">2 guests</option><option value="3">3 guests</option><option value="4">4 guests</option></select></label>
       <button onClick={search}>Check availability <span>↗</span></button>
     </div>
