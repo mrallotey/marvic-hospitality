@@ -29,7 +29,7 @@ async function main() {
         });
       } else {
         const bookingCount = await prisma.booking.count({ where: { roomId: existing.id } });
-        if (bookingCount === 0 && existing.categoryId !== category.id) {
+        if (bookingCount === 0) {
           await prisma.room.update({ where: { id: existing.id }, data: { categoryId: category.id, nightlyRate: plan.rate } });
         }
       }
