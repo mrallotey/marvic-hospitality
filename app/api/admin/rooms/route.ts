@@ -3,7 +3,7 @@ import {z} from "zod";
 import {prisma} from "@/app/lib/prisma";
 import {readSession} from "@/app/lib/session";
 
-const allowed=["OWNER","MANAGER","DEVELOPER"];
+const allowed=["OWNER","MANAGER","RECEPTION","CASHIER","DEVELOPER"];
 const categorySchema=z.object({action:z.literal("category"),name:z.string().trim().min(2).max(80),nightlyRate:z.number().min(1).max(100000),description:z.string().max(500).optional(),bedType:z.string().max(80).optional()});
 const roomSchema=z.object({action:z.literal("room"),roomNumber:z.string().trim().min(1).max(20),categoryId:z.string().min(1),nightlyRate:z.number().min(1).max(100000).optional(),notes:z.string().max(300).optional(),description:z.string().max(1000).optional(),imageUrl:z.string().url().max(2000).optional().or(z.literal("")),amenities:z.array(z.string().max(60)).max(20).optional()});
 export async function GET(){
