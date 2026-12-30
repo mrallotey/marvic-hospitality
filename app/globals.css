@@ -54,3 +54,10 @@
 @media(prefers-reduced-motion:reduce){
   .hero-intro-reveal{animation:none;opacity:1;transform:none;filter:none}
 }
+
+
+/* MARVIC hero welcome: restrained typewriter reveal */
+.hero-intro-typewriter{min-height:5.7em}
+.typewriter-caret{display:inline-block;width:1px;height:1.05em;margin-left:3px;vertical-align:-.16em;background:var(--accent-dark);animation:marvic-caret-blink .8s steps(2,start) infinite}
+@keyframes marvic-caret-blink{to{visibility:hidden}}
+@media(prefers-reduced-motion:reduce){.typewriter-caret{display:none}.hero-intro-typewriter{min-height:0}}
