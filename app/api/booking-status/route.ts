@@ -47,7 +47,7 @@ export async function GET(req:NextRequest){
   const normalized=digits(phone||"");
   if(normalized.length<7)return NextResponse.json({error:"Enter a valid contact number."},{status:400});
   const variants=[normalized,"0"+normalized,"233"+normalized,"+233"+normalized];
-  const guests=await prisma.guest.findMany({where:{phone:{in:variants}},select:{id:true}});
+  const guests=await prisma.guest.findMany({where:{OR:variants.map(value=>({phone:{contains:value}}))},select:{id:true}});
   if(!guests.length)return NextResponse.json({error:"No bookings were found for that contact number."},{status:404});
   const found=await prisma.booking.findMany({where:{guestId:{in:guests.map(g=>g.id)}},include,orderBy:{createdAt:"desc"},take:20});
   if(!found.length)return NextResponse.json({error:"No bookings were found for that contact number."},{status:404});
