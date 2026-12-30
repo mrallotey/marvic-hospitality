@@ -1,6 +1,6 @@
 "use client";
 import {useEffect,useMemo,useState} from "react";
-import {ThemeToggle} from "../../../components/theme-toggle";
+import {ThemeToggle} from "../../components/theme-toggle";
 type Product={id:string;name:string;unit:string;sellingPrice:string;stockQty:string;sku:string|null};
 export default function BarPage(){
  const [products,setProducts]=useState<Product[]>([]);const [cart,setCart]=useState<Record<string,number>>({});const [method,setMethod]=useState("CASH");const [receipt,setReceipt]=useState("");const [message,setMessage]=useState("");const [name,setName]=useState("");const [price,setPrice]=useState("");const [stock,setStock]=useState("");
