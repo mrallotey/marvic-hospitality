@@ -16,7 +16,7 @@ export default function Home() {
       <div className="hero-copy">
         <p className="eyebrow"><span></span> GBETSILE · GREATER ACCRA</p>
         <h1>A quieter kind<br/>of <em>escape.</em></h1>
-        <p className="hero-intro">A welcoming place to pause, settle in and feel at home. Discover considered comfort at MARVIC Guesthouse.</p>
+        <p className="hero-intro hero-intro-reveal">A welcoming place to pause, settle in and feel at home. Discover considered comfort at MARVIC Guesthouse.</p>
         <div className="hero-links"><a className="primary-link" href="#reserve">Plan your stay <span>↗</span></a><a className="text-link" href="#stay">Explore the guesthouse <span>↓</span></a></div>
         <div className="hero-note"><span className="note-line"></span><span>YOUR STAY, MADE SIMPLE</span></div>
       </div>
