@@ -131,7 +131,7 @@ export default function Home() {
       <div className="contact-details">
         <article className="marvic-motion-reveal"><span>01 / LOCATION</span><strong>MARVIC Guesthouse</strong><p>Hotel Junction, Gbetsile, Samko<br/>Greater Accra, Ghana</p><a href="https://www.google.com/maps/search/?api=1&query=MARVIC+Guesthouse+Hotel+Junction+Gbetsile+Ghana" target="_blank" rel="noreferrer">📍 Open map ↗</a></article>
         <article className="marvic-motion-reveal"><span>02 / CALL THE GUESTHOUSE</span><strong>Speak with our team</strong><p><a href="tel:+233552720044">📞 055 272 0044</a><br/><a href="tel:+233552720255">📞 055 272 0255</a></p><a href="mailto:marvicguesthouse@gmail.com">✉️ marvicguesthouse@gmail.com ↗</a></article>
-        <article className="marvic-motion-reveal"><span>03 / WHATSAPP RESERVATIONS</span><strong>Message us directly</strong><p>Send an enquiry or ask about room availability on WhatsApp.</p><a href="https://wa.me/233552720044?text=Hello%20MARVIC%20Guesthouse%2C%20I%27d%20like%20to%20enquire%20about%20a%20room." target="_blank" rel="noreferrer">🟢 WhatsApp 055 272 0044 ↗</a><a href="https://wa.me/233552720255?text=Hello%20MARVIC%20Guesthouse%2C%20I%27d%20like%20to%20enquire%20about%20a%20room." target="_blank" rel="noreferrer">🟢 WhatsApp 055 272 0255 ↗</a></article>
+        <article className="marvic-motion-reveal"><span>03 / WHATSAPP RESERVATIONS</span><strong>Message us directly</strong><p>Send an enquiry or ask about room availability on WhatsApp.</p><a href="https://wa.me/233552720255?text=Hello%20MARVIC%20Guesthouse%2C%20I%27d%20like%20to%20enquire%20about%20a%20room." target="_blank" rel="noreferrer">🟢 WhatsApp 055 272 0255 ↗</a></article>
       </div>
     </section>
 
