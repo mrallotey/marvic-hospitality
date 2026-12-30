@@ -13,6 +13,8 @@ export function BookingWidget(){
   const [busy,setBusy]=useState(false);const [notice,setNotice]=useState("");const [bookingCode,setBookingCode]=useState("");const [confirmedRoom,setConfirmedRoom]=useState("");
   useEffect(()=>{fetch("/api/rooms",{cache:"no-store"}).then(r=>r.json()).then(d=>setRooms(d.rooms||[])).catch(()=>setNotice("Room details could not be loaded. Please refresh or contact the guesthouse."));},[]);
   const selectedRoom=rooms.find(r=>r.id===selectedRoomId);
+  const stayNights=checkIn&&checkOut?Math.max(0,Math.ceil((new Date(checkOut).getTime()-new Date(checkIn).getTime())/86400000)):0;
+  const estimatedTotal=selectedRoom?Number(selectedRoom.nightlyRate)*stayNights:0;
   async function search(){
     setNotice("");setBookingCode("");setConfirmedRoom("");setSelectedRoomId("");setAvailableIds(null);
     if(!checkIn||!checkOut||new Date(checkOut)<=new Date(checkIn)){setNotice("Choose a valid arrival and departure date.");return;}
@@ -30,6 +32,7 @@ export function BookingWidget(){
       const res=await fetch("/api/reservations",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({fullName:name,phone,email,roomId:selectedRoomId,checkIn,checkOut,guests:Number(guests),momoReference:reference})});
       const data=await res.json();if(!res.ok)throw new Error(data.error||"Reservation request failed.");
       setBookingCode(data.bookingCode);setConfirmedRoom(data.roomNumber);
+      setAvailableIds(current=>current?.filter(id=>id!==selectedRoomId)??current);
       setNotice(data.message+" Booking reference: "+data.bookingCode+". Amount due: GHS "+data.totalAmount+".");
       setSelectedRoomId("");
     }catch(e){setNotice(e instanceof Error?e.message:"Reservation request failed.");}
@@ -61,7 +64,7 @@ export function BookingWidget(){
         {!rooms.length&&<p className="booking-hint">Room listings are being prepared. Please contact MARVIC Guesthouse for assistance.</p>}
       </div>
       {selectedRoom&&<div className="selected-room-form">
-        <p className="eyebrow">YOUR SELECTED ROOM</p><h3>Room {selectedRoom.roomNumber} · GHS {selectedRoom.nightlyRate} per night</h3>
+        <p className="eyebrow">YOUR SELECTED ROOM</p><h3>Room {selectedRoom.roomNumber} · GHS {selectedRoom.nightlyRate} per night</h3><div className="booking-summary"><span>{checkIn} → {checkOut}</span><span>{stayNights} night{stayNights===1?"":"s"} · {guests} guest{guests==="1"?"":"s"}</span><strong>Estimated total: GHS {estimatedTotal.toFixed(2)}</strong></div>
         <div className="guest-fields"><label>FULL NAME<input value={name} onChange={e=>setName(e.target.value)} placeholder="Your full name" autoComplete="name"/></label><label>PHONE NUMBER<input value={phone} onChange={e=>setPhone(e.target.value)} placeholder="Mobile number" inputMode="tel" autoComplete="tel"/></label><label>EMAIL (OPTIONAL)<input type="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="Email address" autoComplete="email"/></label><label>MOMO REFERENCE (IF PAID)<input value={reference} onChange={e=>setReference(e.target.value)} placeholder="Payment reference"/></label></div>
         <button className="reserve-submit" disabled={busy} onClick={reserve}>{busy?"Submitting…":"Continue with this room"} <span>↗</span></button>
         <p className="booking-hint">Submitting creates a temporary 15-minute room hold. Your reservation is confirmed only after guesthouse staff verify payment.</p>
