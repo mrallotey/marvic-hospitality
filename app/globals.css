@@ -23,3 +23,5 @@
 @media(max-width:680px){.pos-products{grid-template-columns:1fr 1fr}.product-add-fields{grid-template-columns:1fr}}
 
 .table-action{background:transparent;border:1px solid var(--line);color:var(--text);padding:7px;font-size:8px;max-width:110px}
+
+.report-stats{margin-top:28px}.report-stats .stat-tile strong{font-size:27px}.report-status-list>div{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line);font-size:10px}.report-status-list>div strong{font-family:'Playfair Display';font-size:19px;font-weight:500}
