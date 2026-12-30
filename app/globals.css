@@ -299,3 +299,35 @@
  .marvic-redesign .hero-visual:before{animation-duration:30s}
  .marvic-redesign .marvic-rate-card:hover{transform:none}
 }
+
+
+/* Reliable scroll-triggered motion (not dependent on experimental CSS timelines). */
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+html.marvic-motion-ready .marvic-redesign .marvic-motion-reveal{
+ opacity:0;
+ transform:translate3d(0,42px,0);
+ transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);
+ will-change:opacity,transform;
+}
+html.marvic-motion-ready .marvic-redesign .marvic-motion-reveal.is-visible{
+ opacity:1;transform:translate3d(0,0,0);
+}
+.marvic-redesign .marvic-rate-card.marvic-motion-reveal:nth-child(2){transition-delay:.14s}
+.marvic-redesign .contact-details article.marvic-motion-reveal:nth-child(2){transition-delay:.12s}
+.marvic-redesign .contact-details article.marvic-motion-reveal:nth-child(3){transition-delay:.24s}
+.marvic-redesign .hero-visual{transform:translate3d(0,var(--marvic-parallax-y,0px),0)}
+.marvic-redesign .experience-image{transform:translate3d(0,var(--marvic-photo-shift,0px),0);transition:transform .12s linear,opacity .9s ease}
+.marvic-redesign .scroll-progress{height:3px;box-shadow:0 0 12px color-mix(in srgb,var(--accent) 45%,transparent)}
+.marvic-redesign .marvic-proof-track{animation-duration:27s}
+.marvic-redesign .marvic-proof-strip:before{width:clamp(90px,12vw,190px)}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ html.marvic-motion-ready .marvic-redesign .marvic-motion-reveal,
+ html.marvic-motion-ready .marvic-redesign .marvic-motion-reveal.is-visible{opacity:1;transform:none;transition:none}
+ .marvic-redesign .hero-visual,.marvic-redesign .experience-image{transform:none!important}
+ .marvic-redesign .marvic-proof-track{animation:none!important}
+}
+@media(max-width:760px){
+ html.marvic-motion-ready .marvic-redesign .marvic-motion-reveal{transform:translate3d(0,26px,0);transition-duration:.75s}
+ .marvic-redesign .hero-visual{transform:translate3d(0,var(--marvic-parallax-y,0px),0)}
+}
