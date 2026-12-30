@@ -331,3 +331,38 @@ html.marvic-motion-ready .marvic-redesign .marvic-motion-reveal.is-visible{
  html.marvic-motion-ready .marvic-redesign .marvic-motion-reveal{transform:translate3d(0,26px,0);transition-duration:.75s}
  .marvic-redesign .hero-visual{transform:translate3d(0,var(--marvic-parallax-y,0px),0)}
 }
+
+
+/* Keep the guesthouse highlights ticker inside a centred editorial frame. */
+.marvic-redesign .marvic-proof-strip{
+  width:min(100%, 1080px);
+  max-width:calc(100% - 64px);
+  margin:34px auto 38px;
+  border-radius:2px;
+  padding:25px 0;
+  overflow:hidden;
+  background:var(--marvic-maroon);
+}
+.marvic-redesign .marvic-proof-strip:before{
+  width:clamp(52px,7vw,92px);
+  background:linear-gradient(90deg,var(--marvic-maroon) 0%,rgba(59,3,4,0) 100%);
+}
+.marvic-redesign .marvic-proof-strip:after{
+  content:"";
+  position:absolute;
+  z-index:2;
+  inset:0 0 0 auto;
+  width:clamp(52px,7vw,92px);
+  pointer-events:none;
+  background:linear-gradient(270deg,var(--marvic-maroon) 0%,rgba(59,3,4,0) 100%);
+}
+@media(max-width:760px){
+  .marvic-redesign .marvic-proof-strip{
+    width:100%;
+    max-width:100%;
+    margin:24px auto 28px;
+    padding:21px 0;
+  }
+  .marvic-redesign .marvic-proof-strip:before,
+  .marvic-redesign .marvic-proof-strip:after{width:34px}
+}
