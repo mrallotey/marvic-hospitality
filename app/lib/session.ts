@@ -3,7 +3,7 @@ import { cookies } from "next/headers";
 import { prisma } from "@/app/lib/prisma";
 
 const secret = new TextEncoder().encode(process.env.SESSION_SECRET || "");
-export type SessionUser = { sub: string; name: string; email: string; role: string };
+export type SessionUser = { sub: string; name: string; email: string | null; role: string };
 
 export async function createSession(user: SessionUser) {
   if (!process.env.SESSION_SECRET || process.env.SESSION_SECRET.length < 32) throw new Error("SESSION_SECRET must contain at least 32 characters");
