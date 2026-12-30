@@ -34,7 +34,8 @@ export async function POST(req:NextRequest) {
       if(!room||!room.category.active||["MAINTENANCE","OUT_OF_SERVICE"].includes(room.status)) throw new Error("ROOM_UNAVAILABLE");
       if(room.bookings.length) throw new Error("ROOM_ALREADY_BOOKED");
       const nights=Math.ceil((checkOut.getTime()-checkIn.getTime())/86400000);
-      const total=room.category.nightlyRate.mul(nights);
+      const nightlyRate=room.nightlyRate??room.category.nightlyRate;
+      const total=nightlyRate.mul(nights);
       const existingGuest=await tx.guest.findFirst({where:{phone:input.phone}});
       const guest=existingGuest
         ? await tx.guest.update({where:{id:existingGuest.id},data:{fullName:input.fullName,email:input.email||existingGuest.email}})
@@ -42,11 +43,11 @@ export async function POST(req:NextRequest) {
       const code="MV-"+randomBytes(4).toString("hex").toUpperCase();
       const created=await tx.booking.create({data:{
         bookingCode:code,guestId:guest.id,roomId:room.id,checkIn,checkOut,guests:input.guests,
-        nightlyRate:room.category.nightlyRate,totalAmount:total,status:"PENDING_PAYMENT",
+        nightlyRate,totalAmount:total,status:"PENDING_PAYMENT",
         holdExpiresAt:new Date(Date.now()+15*60*1000)
       }});
       await tx.payment.create({data:{bookingId:created.id,amount:total,method:"MOBILE_MONEY",reference:input.momoReference||null,status:"PENDING"}});
-      return {bookingCode:code,roomNumber:room.roomNumber,roomName:room.category.name,totalAmount:total.toString(),currency:"GHS",holdExpiresAt:created.holdExpiresAt};
+      return {bookingCode:code,roomNumber:room.roomNumber,roomName:room.category.name,nightlyRate:nightlyRate.toString(),totalAmount:total.toString(),currency:"GHS",holdExpiresAt:created.holdExpiresAt};
     },{isolationLevel:"Serializable"});
     return NextResponse.json({ok:true,...booking,message:"Your selected room is temporarily held. The guesthouse must verify the Mobile Money payment before confirming your reservation."},{status:201});
   } catch(error) {
