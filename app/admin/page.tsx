@@ -1,4 +1,5 @@
 "use client";
+import {AdminSidebar} from "../components/admin-sidebar";
 
 import {useEffect,useState} from "react";
 import {ThemeToggle} from "../components/theme-toggle";
@@ -10,7 +11,7 @@ export default function AdminHome(){
  const revenue=Number(data?.roomPaymentsToday||0)+Number(data?.barSalesToday||0);
  async function logout(){await fetch("/api/auth/logout",{method:"POST"});window.location.href="/admin/login";}
  return <main className="admin-shell">
-  <aside className="admin-sidebar"><a className="brand admin-brand" href="/"><span className="brand-mark">M</span><span><strong>MARVIC</strong><small>HOSPITALITY</small></span></a><p className="side-label">WORKSPACE</p><a className="side-link active" href="/admin">Overview</a><a className="side-link" href="/admin/reservations">Reservations</a><a className="side-link" href="/admin/rooms">Rooms & rates</a><a className="side-link" href="/admin/housekeeping">Housekeeping</a><a className="side-link" href="/admin/guests">Guests</a><a className="side-link" href="/admin/payments">Payments</a><p className="side-label">OPERATIONS</p><a className="side-link" href="/admin/bar">Bar point of sale</a><a className="side-link" href="/admin/expenses">Expenses</a><a className="side-link" href="/admin/staff">Staff & access</a><a className="side-link" href="/admin/reports">Reports</a><a className="side-link" href="/admin/data">Data & recovery</a><div className="sidebar-bottom"><span className="status-dot"></span><span>Marvic workspace</span><a href="/">View guest website ↗</a></div></aside>
+  <AdminSidebar active="overview"/>
   <section className="admin-main"><header className="admin-topbar"><div><span className="eyebrow">MARVIC GUESTHOUSE</span><h1>Good day.</h1></div><div className="admin-tools"><ThemeToggle/><button className="profile-button" onClick={logout}>Sign out ↗</button></div></header>
    <div className="admin-welcome"><div><p className="eyebrow">OPERATIONS OVERVIEW</p><h2>Hospitality,<br/><em>in good order.</em></h2><p>One clear view of the guesthouse, its rooms and the day’s verified activity.</p></div><div className="welcome-meta"><span>PROPERTY</span><strong>MARVIC Guesthouse</strong><span>LOCATION</span><strong>Gbetsile, Ghana</strong></div></div>
    <div className="stats-grid"><article className="stat-tile"><span>ROOMS CONFIGURED</span><strong>{data?data.configuredRooms+" / 10":"—"}</strong><small>Actual room numbers entered</small></article><article className="stat-tile"><span>ARRIVALS TODAY</span><strong>{data?data.arrivalsToday:"—"}</strong><small>Confirmed arrivals</small></article><article className="stat-tile"><span>IN-HOUSE BOOKINGS</span><strong>{data?data.inHouseGuests:"—"}</strong><small>Currently checked in</small></article><article className="stat-tile"><span>VERIFIED REVENUE TODAY</span><strong>{data?"GHS "+revenue.toFixed(2):"—"}</strong><small>Room payments + bar sales</small></article></div>
