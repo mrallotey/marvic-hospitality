@@ -127,11 +127,11 @@ export default function Home() {
     </section>
 
     <section className="marvic-contact" id="location">
-      <div className="contact-lead marvic-motion-reveal"><p className="eyebrow">COME FIND US</p><h2>Your next stop<br/>is <em>MARVIC.</em></h2><p>We are in Gbetsile, Samko, Greater Accra, Ghana. Get in touch through a reservation request or plan your route to the guesthouse.</p><a className="primary-link" href="https://www.google.com/maps/search/?api=1&query=MARVIC+Guesthouse+Gbetsile+Ghana" target="_blank" rel="noreferrer">Get directions <span>↗</span></a></div>
+      <div className="contact-lead marvic-motion-reveal"><p className="eyebrow">COME FIND US</p><h2>Your next stop<br/>is <em>MARVIC.</em></h2><p>Find us at Hotel Junction, Gbetsile, Samko, Greater Accra. Call, email or message us on WhatsApp for room enquiries and directions.</p><a className="primary-link" href="https://www.google.com/maps/search/?api=1&query=MARVIC+Guesthouse+Gbetsile+Ghana" target="_blank" rel="noreferrer">Get directions <span>↗</span></a></div>
       <div className="contact-details">
-        <article className="marvic-motion-reveal"><span>01 / LOCATION</span><strong>MARVIC Guesthouse</strong><p>Gbetsile, Samko<br/>Greater Accra, Ghana</p><a href="https://www.google.com/maps/search/?api=1&query=MARVIC+Guesthouse+Gbetsile+Ghana" target="_blank" rel="noreferrer">Open map ↗</a></article>
-        <article className="marvic-motion-reveal"><span>02 / RESERVATIONS</span><strong>Plan your stay</strong><p>Choose your dates and preferred room. Send your details and our team can follow up to verify your reservation.</p><a href="#reserve">Start a booking request ↗</a></article>
-        <article className="marvic-motion-reveal"><span>03 / ON THE PROPERTY</span><strong>Rooms & bar</strong><p>Ten individually bookable rooms and an on-site bar.</p><a href="#rooms">View room rates ↗</a></article>
+        <article className="marvic-motion-reveal"><span>01 / LOCATION</span><strong>MARVIC Guesthouse</strong><p>Hotel Junction, Gbetsile, Samko<br/>Greater Accra, Ghana</p><a href="https://www.google.com/maps/search/?api=1&query=MARVIC+Guesthouse+Hotel+Junction+Gbetsile+Ghana" target="_blank" rel="noreferrer">📍 Open map ↗</a></article>
+        <article className="marvic-motion-reveal"><span>02 / CALL THE GUESTHOUSE</span><strong>Speak with our team</strong><p><a href="tel:+233552720044">📞 055 272 0044</a><br/><a href="tel:+233552720255">📞 055 272 0255</a></p><a href="mailto:marvicguesthouse@gmail.com">✉️ marvicguesthouse@gmail.com ↗</a></article>
+        <article className="marvic-motion-reveal"><span>03 / WHATSAPP RESERVATIONS</span><strong>Message us directly</strong><p>Send an enquiry or ask about room availability on WhatsApp.</p><a href="https://wa.me/233552720044?text=Hello%20MARVIC%20Guesthouse%2C%20I%27d%20like%20to%20enquire%20about%20a%20room." target="_blank" rel="noreferrer">🟢 WhatsApp 055 272 0044 ↗</a><a href="https://wa.me/233552720255?text=Hello%20MARVIC%20Guesthouse%2C%20I%27d%20like%20to%20enquire%20about%20a%20room." target="_blank" rel="noreferrer">🟢 WhatsApp 055 272 0255 ↗</a></article>
       </div>
     </section>
 
@@ -140,8 +140,8 @@ export default function Home() {
     <footer className="site-footer marvic-footer">
       <div className="footer-brand marvic-motion-reveal"><a className="brand" href="/"><span className="brand-mark">M</span><span><strong>MARVIC</strong><small>GUESTHOUSE · GHANA</small></span></a><p>A welcoming place to pause, settle in and feel at home.</p></div>
       <div className="footer-column marvic-motion-reveal"><span>EXPLORE</span><a href="#stay">The stay</a><a href="#rooms">Rooms & rates</a><a href="#reserve">Make a reservation</a></div>
-      <div className="footer-column"><span>VISIT</span><p>Gbetsile, Samko<br/>Greater Accra, Ghana</p><a href="https://www.google.com/maps/search/?api=1&query=MARVIC+Guesthouse+Gbetsile+Ghana" target="_blank" rel="noreferrer">Get directions ↗</a></div>
-      <div className="footer-column"><span>RESERVATIONS</span><p>Choose your dates and preferred room through our booking request.</p><a href="#reserve">Book your stay ↗</a></div>
+      <div className="footer-column"><span>VISIT</span><p>Hotel Junction, Gbetsile<br/>Samko, Greater Accra, Ghana</p><a href="https://www.google.com/maps/search/?api=1&query=MARVIC+Guesthouse+Hotel+Junction+Gbetsile+Ghana" target="_blank" rel="noreferrer">📍 Get directions ↗</a></div>
+      <div className="footer-column"><span>CONTACT & SOCIAL</span><a href="tel:+233552720044">📞 055 272 0044</a><a href="tel:+233552720255">📞 055 272 0255</a><a href="mailto:marvicguesthouse@gmail.com">✉️ Email MARVIC</a><a href="https://wa.me/233552720044?text=Hello%20MARVIC%20Guesthouse%2C%20I%27d%20like%20to%20enquire%20about%20a%20room." target="_blank" rel="noreferrer">🟢 WhatsApp us</a><a href="#reserve">🛏️ Book your stay ↗</a></div>
       <div className="footer-bottom"><span>© {new Date().getFullYear()} MARVIC Guesthouse. All rights reserved.</span><a href="#top" onClick={e=>{e.preventDefault();window.scrollTo({top:0,behavior:"smooth"});}}>Back to top ↑</a></div>
     </footer>
   </main>;
