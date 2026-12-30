@@ -87,7 +87,8 @@ export function ReceiptPrinter({
           <div className="marvic-receipt-rule" />
           <div className="marvic-receipt-row"><span>ROOM RATE</span><strong>{money(nightlyRate, currency)} / night</strong></div>
           <div className="marvic-receipt-row"><span>STAY TOTAL</span><strong>{money(totalAmount, currency)}</strong></div>
-          <div className="marvic-receipt-row"><span>PAYMENT METHOD</span><strong>{paymentMethod.replaceAll("_", " ")}</strong></div>\n          <div className="marvic-receipt-total"><span>AMOUNT PAID</span><strong>{money(amountPaid, currency)}</strong></div>
+          <div className="marvic-receipt-row"><span>PAYMENT METHOD</span><strong>{paymentMethod.replaceAll("_", " ")}</strong></div>
+          <div className="marvic-receipt-total"><span>AMOUNT PAID</span><strong>{money(amountPaid, currency)}</strong></div>
           <div className="marvic-receipt-paid"><span /> PAYMENT VERIFIED</div>
           {paymentReference && <div className="marvic-receipt-row marvic-receipt-reference"><span>PAYMENT REFERENCE</span><strong>{paymentReference}</strong></div>}
           <div className="marvic-receipt-barcode" aria-hidden="true"><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /></div>
