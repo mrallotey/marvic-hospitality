@@ -4,8 +4,8 @@ import {ReceiptPrinter} from "@/components/ui/receipt-printer";
 
 type Booking={
   bookingCode:string;status:string;checkIn:string;checkOut:string;guests:number;
-  guestName:string;guestPhone:string;roomNumber:string;roomCategory:string;
-  nightlyRate:string;totalAmount:string;paidAmount:string;paymentReference:string|null;
+  guestName:string;guestPhone:string;guestEmail:string|null;roomNumber:string;roomCategory:string;
+  nightlyRate:string;totalAmount:string;paidAmount:string;paymentMethod:string;paymentReference:string|null;
   paymentVerifiedAt:string|null;currency:string;holdExpiresAt:string|null;
   payments:{amount:string;status:string;method:string;reference:string|null;verifiedAt:string|null;createdAt:string}[];
 };
@@ -78,7 +78,9 @@ export function BookingLookup(){
         nights={nights}
         guests={booking.guests}
         nightlyRate={Number(booking.nightlyRate)}
+        totalAmount={Number(booking.totalAmount)}
         amountPaid={Number(booking.paidAmount)}
+        paymentMethod={booking.paymentMethod}
         paymentReference={booking.paymentReference}
         currency="GHS"
       />
