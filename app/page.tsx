@@ -2,23 +2,9 @@
 
 import { useState } from "react";
 import { ThemeToggle } from "./components/theme-toggle";
+import { BookingWidget } from "./components/booking-widget";
 
 export default function Home() {
-  const [arrival, setArrival] = useState("");
-  const [departure, setDeparture] = useState("");
-  const [guests, setGuests] = useState("2");
-  const [message, setMessage] = useState("");
-  function searchAvailability() {
-    if (!arrival || !departure) {
-      setMessage("Choose your arrival and departure dates to continue.");
-      return;
-    }
-    if (new Date(departure) <= new Date(arrival)) {
-      setMessage("Departure must be after arrival.");
-      return;
-    }
-    setMessage("Online reservations are being prepared. Please contact the guesthouse to confirm current availability.");
-  }
   return <main className="site-shell">
     <header className="site-header">
       <a className="brand" href="/" aria-label="MARVIC Guesthouse home"><span className="brand-mark">M</span><span><strong>MARVIC</strong><small>GUESTHOUSE · GHANA</small></span></a>
@@ -41,16 +27,7 @@ export default function Home() {
       <div className="hero-index">01 <span>—</span> 03</div>
     </section>
 
-    <section className="booking-wrap" id="reserve">
-      <div className="booking-heading"><span>MAKE IT YOURS</span><strong>Find your stay</strong></div>
-      <div className="booking-fields">
-        <label>ARRIVAL<input type="date" value={arrival} min={new Date().toISOString().slice(0,10)} onChange={e=>setArrival(e.target.value)}/></label>
-        <label>DEPARTURE<input type="date" value={departure} min={arrival || new Date().toISOString().slice(0,10)} onChange={e=>setDeparture(e.target.value)}/></label>
-        <label>GUESTS<select value={guests} onChange={e=>setGuests(e.target.value)}><option value="1">1 guest</option><option value="2">2 guests</option><option value="3">3 guests</option><option value="4">4 guests</option></select></label>
-        <button onClick={searchAvailability}>Check availability <span>↗</span></button>
-      </div>
-      {message && <p className="booking-message" role="status">{message}</p>}
-    </section>
+    <BookingWidget/>
 
     <section className="intro-section" id="stay">
       <div><p className="eyebrow">A WELCOME THAT FEELS PERSONAL</p><h2>Come as you are.<br/><em>Settle in.</em></h2></div>
