@@ -44,7 +44,7 @@ export async function GET(req:NextRequest){
     if(phone&&digits(booking.guest.phone)!==digits(phone))return NextResponse.json({error:"The phone number does not match this booking."},{status:404});
     return NextResponse.json({booking:serialize(booking),bookings:[serialize(booking)]},{headers:{"Cache-Control":"no-store, private"}});
   }
-  const normalized=digits(phone);
+  const normalized=digits(phone||"");
   if(normalized.length<7)return NextResponse.json({error:"Enter a valid contact number."},{status:400});
   const variants=[normalized,"0"+normalized,"233"+normalized,"+233"+normalized];
   const guests=await prisma.guest.findMany({where:{phone:{in:variants}},select:{id:true}});
