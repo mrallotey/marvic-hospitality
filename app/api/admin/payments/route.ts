@@ -22,7 +22,6 @@ export async function PATCH(req:NextRequest){
    if(parsed.data.decision==="VERIFIED")await tx.booking.update({where:{id:payment.bookingId},data:{status:"CONFIRMED",holdExpiresAt:null}});
    if(parsed.data.decision==="REJECTED")await tx.booking.update({where:{id:payment.bookingId},data:{status:"CANCELLED",holdExpiresAt:null}});
    await tx.auditEvent.create({data:{userId:session.sub,action:parsed.data.decision,entityType:"PAYMENT",entityId:payment.id}});
-   await tx.notification.create({data:{recipientId:payment.booking.guestId,title:"Payment review completed",message:"Your payment for booking "+payment.bookingId+" was "+parsed.data.decision.toLowerCase()+"."}});
    return {ok:true};
   });
   return NextResponse.json(result);
