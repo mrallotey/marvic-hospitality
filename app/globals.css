@@ -31,3 +31,5 @@
 
 .expense-fields{display:grid;grid-template-columns:1fr 2fr 1fr auto;gap:14px;align-items:end}.expense-fields label{display:grid;gap:8px;font-size:8px;color:var(--muted);letter-spacing:.15em}.expense-fields input,.expense-fields select{background:transparent;border:0;border-bottom:1px solid var(--line);padding:9px 0;color:var(--text)}
 @media(max-width:800px){.expense-fields{grid-template-columns:1fr 1fr}}@media(max-width:680px){.expense-fields{grid-template-columns:1fr}}
+
+.data-backup-panel{margin-top:35px;padding:38px;background:var(--surface);border:1px solid var(--line);max-width:720px}.data-backup-panel h2{font:500 42px/1.05 'Playfair Display';margin:20px 0}.data-backup-panel h2 em{color:var(--accent-dark);font-weight:500}.data-backup-panel p{max-width:560px;font-size:12px;line-height:1.9;color:var(--muted)}.backup-download{display:inline-block;margin:20px 0 12px;padding:15px 18px;background:var(--ink);color:var(--bg);font-size:10px}.data-backup-panel small{display:block;color:var(--muted);font-size:9px}
