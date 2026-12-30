@@ -9,7 +9,7 @@ export function BookingWidget(){
   const [availableIds,setAvailableIds]=useState<string[]|null>(null);
   const [checkIn,setCheckIn]=useState("");const [checkOut,setCheckOut]=useState("");const [guests,setGuests]=useState("2");
   const [selectedRoomId,setSelectedRoomId]=useState("");
-  const [name,setName]=useState("");const [phone,setPhone]=useState("");const [email,setEmail]=useState("");const [reference,setReference]=useState("");
+  const [name,setName]=useState("");const [phone,setPhone]=useState("");const [email,setEmail]=useState("");const [reference,setReference]=useState("");const [paymentMethod,setPaymentMethod]=useState("MOBILE_MONEY");
   const [busy,setBusy]=useState(false);const [notice,setNotice]=useState("");const [bookingCode,setBookingCode]=useState("");const [confirmedRoom,setConfirmedRoom]=useState("");
   useEffect(()=>{fetch("/api/rooms",{cache:"no-store"}).then(r=>r.json()).then(d=>setRooms(d.rooms||[])).catch(()=>setNotice("Room details could not be loaded. Please refresh or contact the guesthouse."));},[]);
   const selectedRoom=rooms.find(r=>r.id===selectedRoomId);
@@ -29,7 +29,7 @@ export function BookingWidget(){
     if(!selectedRoomId||!name.trim()||!phone.trim()){setNotice("Enter your full name and phone number to continue.");return;}
     setBusy(true);setNotice("");
     try{
-      const res=await fetch("/api/reservations",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({fullName:name,phone,email,roomId:selectedRoomId,checkIn,checkOut,guests:Number(guests),momoReference:reference})});
+      const res=await fetch("/api/reservations",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({fullName:name,phone,email,roomId:selectedRoomId,checkIn,checkOut,guests:Number(guests),paymentMethod,momoReference:reference})});
       const data=await res.json();if(!res.ok)throw new Error(data.error||"Reservation request failed.");
       setBookingCode(data.bookingCode);setConfirmedRoom(data.roomNumber);try{window.localStorage.setItem("marvic:lastBooking",data.bookingCode);}catch{}
       setAvailableIds(current=>current?.filter(id=>id!==selectedRoomId)??current);
@@ -65,9 +65,9 @@ export function BookingWidget(){
       </div>
       {selectedRoom&&<div className="selected-room-form">
         <p className="eyebrow">YOUR SELECTED ROOM</p><h3>Room {selectedRoom.roomNumber} · GHS {selectedRoom.nightlyRate} per night</h3><div className="booking-summary"><span>{checkIn} → {checkOut}</span><span>{stayNights} night{stayNights===1?"":"s"} · {guests} guest{guests==="1"?"":"s"}</span><strong>Estimated total: GHS {estimatedTotal.toFixed(2)}</strong></div>
-        <div className="guest-fields"><label>FULL NAME<input value={name} onChange={e=>setName(e.target.value)} placeholder="Your full name" autoComplete="name"/></label><label>PHONE NUMBER<input value={phone} onChange={e=>setPhone(e.target.value)} placeholder="Mobile number" inputMode="tel" autoComplete="tel"/></label><label>EMAIL (OPTIONAL)<input type="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="Email address" autoComplete="email"/></label><label>MOMO REFERENCE (IF PAID)<input value={reference} onChange={e=>setReference(e.target.value)} placeholder="Payment reference"/></label></div>
+        <div className="guest-fields"><label>FULL NAME<input value={name} onChange={e=>setName(e.target.value)} placeholder="Your full name" autoComplete="name"/></label><label>PHONE NUMBER<input value={phone} onChange={e=>setPhone(e.target.value)} placeholder="Mobile number" inputMode="tel" autoComplete="tel"/></label><label>EMAIL (OPTIONAL)<input type="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="Email address" autoComplete="email"/></label><label>PAYMENT METHOD<select value={paymentMethod} onChange={e=>setPaymentMethod(e.target.value)}><option value="MOBILE_MONEY">Mobile Money</option><option value="CASH">Cash at the guesthouse</option></select></label>{paymentMethod==="MOBILE_MONEY"&&<label>MOMO REFERENCE (IF PAID)<input value={reference} onChange={e=>setReference(e.target.value)} placeholder="Payment reference"/></label>}</div>
         <button className="reserve-submit" disabled={busy} onClick={reserve}>{busy?"Submitting…":"Continue with this room"} <span>↗</span></button>
-        <p className="booking-hint">Submitting creates a temporary 15-minute room hold. Your reservation is confirmed only after guesthouse staff verify payment.</p>
+        <p className="booking-hint">Mobile Money requests create a 15-minute room hold. Cash bookings remain pending until front-desk staff receive and record the cash payment.</p>
       </div>}
     </div>
     {notice&&<p className="booking-message" role="status">{notice}</p>}
