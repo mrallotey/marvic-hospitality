@@ -31,7 +31,7 @@ export function BookingWidget(){
     try{
       const res=await fetch("/api/reservations",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({fullName:name,phone,email,roomId:selectedRoomId,checkIn,checkOut,guests:Number(guests),momoReference:reference})});
       const data=await res.json();if(!res.ok)throw new Error(data.error||"Reservation request failed.");
-      setBookingCode(data.bookingCode);setConfirmedRoom(data.roomNumber);
+      setBookingCode(data.bookingCode);setConfirmedRoom(data.roomNumber);try{window.localStorage.setItem("marvic:lastBooking",data.bookingCode);}catch{}
       setAvailableIds(current=>current?.filter(id=>id!==selectedRoomId)??current);
       setNotice(data.message+" Booking reference: "+data.bookingCode+". Amount due: GHS "+data.totalAmount+".");
       setSelectedRoomId("");
