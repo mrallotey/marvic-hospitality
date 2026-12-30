@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 
 type RoomCategory={id:string;name:string;description:string|null;nightlyRate:string;bedType:string|null};
-type Room={id:string;roomNumber:string;description:string|null;imageUrl:string|null;amenities:string[];category:RoomCategory};
+type Room={id:string;roomNumber:string;description:string|null;imageUrl:string|null;amenities:string[];nightlyRate:string;category:RoomCategory};
 export function BookingWidget(){
   const [rooms,setRooms]=useState<Room[]>([]);
   const [availableIds,setAvailableIds]=useState<string[]|null>(null);
@@ -54,14 +54,14 @@ export function BookingWidget(){
             <div className="public-room-info"><div className="public-room-top"><span>ROOM {room.roomNumber}</span>{availableIds===null?<small>Check dates</small>:available?<small className="room-available">Available</small>:<small className="room-unavailable">Unavailable</small>}</div>
               <h4>{room.category.name}</h4><p>{room.description||room.category.description||"Room details and approved photographs will be added by the guesthouse."}</p>
               {room.amenities?.length>0&&<div className="room-amenities">{room.amenities.map(a=><span key={a}>{a}</span>)}</div>}
-              <div className="public-room-bottom"><strong>GHS {room.category.nightlyRate}<small> / night</small></strong><button type="button" disabled={availableIds===null||unavailable} onClick={()=>{setSelectedRoomId(room.id);setNotice("");}}> {selectedRoomId===room.id?"Selected":"Select room"} <span>↗</span></button></div>
+              <div className="public-room-bottom"><strong>GHS {room.nightlyRate}<small> / night</small></strong><button type="button" disabled={availableIds===null||unavailable} onClick={()=>{setSelectedRoomId(room.id);setNotice("");}}> {selectedRoomId===room.id?"Selected":"Select room"} <span>↗</span></button></div>
             </div>
           </article>;
         })}
         {!rooms.length&&<p className="booking-hint">Room listings are being prepared. Please contact MARVIC Guesthouse for assistance.</p>}
       </div>
       {selectedRoom&&<div className="selected-room-form">
-        <p className="eyebrow">YOUR SELECTED ROOM</p><h3>Room {selectedRoom.roomNumber} · GHS {selectedRoom.category.nightlyRate} per night</h3>
+        <p className="eyebrow">YOUR SELECTED ROOM</p><h3>Room {selectedRoom.roomNumber} · GHS {selectedRoom.nightlyRate} per night</h3>
         <div className="guest-fields"><label>FULL NAME<input value={name} onChange={e=>setName(e.target.value)} placeholder="Your full name" autoComplete="name"/></label><label>PHONE NUMBER<input value={phone} onChange={e=>setPhone(e.target.value)} placeholder="Mobile number" inputMode="tel" autoComplete="tel"/></label><label>EMAIL (OPTIONAL)<input type="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="Email address" autoComplete="email"/></label><label>MOMO REFERENCE (IF PAID)<input value={reference} onChange={e=>setReference(e.target.value)} placeholder="Payment reference"/></label></div>
         <button className="reserve-submit" disabled={busy} onClick={reserve}>{busy?"Submitting…":"Continue with this room"} <span>↗</span></button>
         <p className="booking-hint">Submitting creates a temporary 15-minute room hold. Your reservation is confirmed only after guesthouse staff verify payment.</p>
