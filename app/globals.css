@@ -109,3 +109,143 @@
 .booking-summary{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;padding:13px 0 18px;border-bottom:1px solid var(--line);margin-bottom:18px;font-size:9px;color:var(--muted)}
 .booking-summary strong{color:var(--text);font-size:11px;font-weight:600;margin-left:auto}
 @media(max-width:680px){.booking-summary{display:grid;gap:8px}.booking-summary strong{margin-left:0}}
+
+
+/* MARVIC cinematic hospitality direction — NEXTPAX-inspired palette */
+:root{
+ --bg:#fafafa;--surface:#ffffff;--text:#101010;--muted:#696565;--line:#e4dfd8;
+ --accent:#ff2136;--accent-dark:#3b0304;--ink:#3b0304;--sidebar:#101010;--side-text:#fafafa;
+ --shadow:0 24px 70px rgba(59,3,4,.09);
+ --marvic-maroon:#3b0304;--marvic-red:#ff2136;--marvic-sand:#ddd6c5;--marvic-sky:#e1eaff;--marvic-azure:#276ae9;
+}
+:root[data-theme="night"]{
+ --bg:#101010;--surface:#181818;--text:#fafafa;--muted:#b8b2ad;--line:#38302e;
+ --accent:#ff2136;--accent-dark:#ff6977;--ink:#3b0304;--sidebar:#080808;--side-text:#fafafa;
+ --shadow:0 24px 70px rgba(0,0,0,.35);
+}
+.marvic-redesign{max-width:none;padding:0 5.2vw;overflow:clip}
+.marvic-redesign .site-header{height:88px;border-color:var(--line);position:relative;z-index:5}
+.marvic-redesign .brand-mark{border-color:var(--accent);color:var(--accent)}
+.marvic-redesign .brand strong{letter-spacing:.22em}
+.marvic-redesign .main-nav{gap:34px;font-size:11px;color:var(--text)}
+.marvic-redesign .main-nav a{transition:color .25s}
+.marvic-redesign .main-nav a:hover{color:var(--accent)}
+.marvic-redesign .nav-book,.marvic-redesign .primary-link{background:var(--marvic-red);color:#fff;border-radius:2px;padding:16px 21px;transition:background .25s,transform .25s}
+.marvic-redesign .nav-book:hover,.marvic-redesign .primary-link:hover{background:var(--marvic-maroon);transform:translateY(-2px)}
+.marvic-redesign .eyebrow{color:var(--accent);letter-spacing:.19em}
+.marvic-redesign .hero{min-height:660px;padding:65px 0 85px;grid-template-columns:46% 54%}
+.marvic-redesign .hero-copy{padding:58px 34px 30px 0}
+.marvic-redesign .hero h1{font-size:clamp(64px,7.5vw,112px);line-height:.94;letter-spacing:-.055em;margin:31px 0 24px}
+.marvic-redesign .hero h1 em,.marvic-redesign .intro-section h2 em,.marvic-redesign .marvic-section-heading h2 em,.marvic-redesign .marvic-booking-intro h3 em,.marvic-redesign .experience-copy h2 em,.marvic-redesign .marvic-contact h2 em,.marvic-redesign .marvic-final-cta h2 em{color:var(--accent);font-style:normal}
+.marvic-redesign .hero-intro{font-size:13px;max-width:410px;line-height:1.95;color:var(--muted)}
+.marvic-redesign .hero-visual{min-height:510px;background-image:linear-gradient(180deg,rgba(16,16,16,.03),rgba(59,3,4,.38)),url('https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=2000&q=90');background-position:center 52%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.marvic-redesign .visual-shade{background:linear-gradient(0deg,rgba(16,16,16,.78),transparent 65%)}
+.marvic-redesign .visual-caption strong{font-size:30px}
+.marvic-redesign .visual-caption span{color:#ff9ba5}
+.marvic-redesign .visual-stamp{border-color:rgba(255,255,255,.72);background:rgba(59,3,4,.38);backdrop-filter:blur(8px)}
+.marvic-redesign .hero-note{color:var(--muted)}
+.marvic-redesign .note-line{background:var(--accent)}
+.marvic-redesign .hero-index span{color:var(--accent)}
+.scroll-progress{position:fixed;z-index:20;left:0;top:0;width:100%;height:2px;pointer-events:none;background:var(--accent);transform:scaleX(0);transform-origin:left;animation:marvic-scroll-progress linear both;animation-timeline:scroll(root block)}
+@keyframes marvic-scroll-progress{to{transform:scaleX(1)}}
+.marvic-proof-strip{display:grid;grid-template-columns:1fr 1px 1fr 1px 1fr;align-items:center;gap:28px;padding:27px 5%;background:var(--marvic-maroon);color:#fafafa;margin:0 -5.8vw}
+.marvic-proof-strip>div{display:flex;align-items:center;justify-content:center;gap:15px}
+.marvic-proof-strip strong{font:500 32px 'Playfair Display';color:#ff2136}
+.marvic-proof-strip span{font-size:8px;letter-spacing:.17em;color:#e9dedd}
+.marvic-proof-strip i{height:30px;width:1px;background:rgba(250,250,250,.25)}
+.marvic-intro{padding:130px 8% 115px}
+.marvic-redesign .intro-section h2{font-size:clamp(52px,5vw,70px);line-height:1.02}
+.marvic-redesign .intro-text p{font-size:13px;line-height:2}
+.marvic-redesign .under-link{border-color:var(--accent);transition:color .2s}
+.marvic-redesign .under-link:hover{color:var(--accent)}
+.marvic-choice-section{padding:70px 0 105px;border-top:1px solid var(--line)}
+.marvic-section-heading{display:flex;justify-content:space-between;align-items:end;gap:45px;margin:0 8% 40px}
+.marvic-section-heading h2,.marvic-booking-intro h3,.marvic-redesign .experience-copy h2,.marvic-contact h2,.marvic-final-cta h2{font:500 clamp(45px,5vw,68px)/1.02 'Playfair Display';letter-spacing:-.045em;margin:18px 0 0}
+.marvic-section-heading>p{max-width:330px;color:var(--muted);font-size:12px;line-height:1.9;margin:0 0 5px}
+.marvic-rate-cards{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:0 8% 90px}
+.marvic-rate-card{min-height:235px;padding:30px 34px;background:var(--marvic-sand);color:var(--marvic-maroon);display:flex;flex-direction:column;align-items:flex-start;position:relative;overflow:hidden;transition:transform .35s}
+.marvic-rate-card:hover{transform:translateY(-5px)}
+.marvic-rate-card.featured{background:var(--marvic-maroon);color:#fafafa}
+.marvic-rate-card>span{font-size:8px;letter-spacing:.2em}
+.marvic-rate-card>strong{font:500 clamp(38px,4vw,54px) 'Playfair Display';margin:28px 0 3px}
+.marvic-rate-card>small{font-size:8px;letter-spacing:.16em;opacity:.7}
+.marvic-rate-card>a{margin-top:auto;padding-top:22px;font-size:10px;border-top:1px solid currentColor;width:100%}
+.marvic-rate-card>a b{float:right;color:var(--marvic-red)}
+.marvic-booking-intro{display:flex;justify-content:space-between;align-items:end;gap:40px;margin:0 8% 30px}
+.marvic-booking-intro h3{font-size:43px}
+.marvic-booking-intro>p{max-width:380px;color:var(--muted);font-size:11px;line-height:1.9;margin:0 0 5px}
+.marvic-redesign .booking-wrap{margin:0;background:var(--surface);border:1px solid var(--line);box-shadow:0 28px 75px rgba(16,16,16,.07);padding:30px;display:block}
+.marvic-redesign .booking-heading{margin-bottom:24px}
+.marvic-redesign .booking-heading span{color:var(--accent)}
+.marvic-redesign .booking-heading strong{font-size:29px}
+.marvic-redesign .booking-fields{grid-template-columns:1fr 1fr .7fr auto;gap:24px;padding-bottom:26px;border-bottom:1px solid var(--line)}
+.marvic-redesign .booking-fields input,.marvic-redesign .booking-fields select{padding:0 0 12px}
+.marvic-redesign .booking-fields button,.marvic-redesign .public-room-bottom button,.marvic-redesign .reserve-submit{background:var(--marvic-maroon);color:#fff;transition:background .2s}
+.marvic-redesign .booking-fields button:hover,.marvic-redesign .public-room-bottom button:hover,.marvic-redesign .reserve-submit:hover{background:var(--marvic-red)}
+.marvic-redesign .booking-details{padding-top:32px}
+.marvic-redesign .room-catalogue-heading h3{font-size:31px}
+.marvic-redesign .public-room-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.marvic-redesign .public-room-card{background:var(--bg);border-color:var(--line);transition:transform .3s,border-color .3s,box-shadow .3s}
+.marvic-redesign .public-room-card:hover{transform:translateY(-4px);box-shadow:0 15px 40px rgba(59,3,4,.08)}
+.marvic-redesign .public-room-card.selected{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.marvic-redesign .public-room-placeholder{background:linear-gradient(135deg,#3b0304,#101010)}
+.marvic-redesign .public-room-placeholder span,.marvic-redesign .public-room-bottom button span{color:var(--marvic-red)}
+.marvic-redesign .public-room-info h4{font-size:23px}
+.marvic-redesign .selected-room-form{background:var(--bg);border-color:var(--accent)}
+.marvic-redesign .guest-fields label{color:var(--muted)}
+.marvic-redesign .guest-fields input{border-color:var(--line);background:transparent;color:var(--text)}
+.marvic-redesign .reserve-submit{border:0;padding:15px 20px;cursor:pointer}
+.marvic-redesign .booking-message{color:var(--accent)}
+.marvic-experience{display:grid;grid-template-columns:1.1fr .9fr;gap:9%;align-items:center;padding:130px 8%;border-top:1px solid var(--line)}
+.experience-image{min-height:470px;position:relative;background:linear-gradient(0deg,rgba(16,16,16,.5),transparent 55%),url('https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1500&q=85') center/cover}
+.experience-image span{position:absolute;left:25px;bottom:24px;color:white;font-size:8px;letter-spacing:.2em}
+.marvic-redesign .experience-copy h2{font-size:clamp(48px,5vw,66px)}
+.experience-copy>p:not(.eyebrow){font-size:12px;line-height:2;color:var(--muted);max-width:330px;margin-top:24px}
+.marvic-contact{background:var(--marvic-maroon);color:#fafafa;margin:0 -5.8vw;padding:95px 10%;display:grid;grid-template-columns:.9fr 1.1fr;gap:9%}
+.marvic-contact .eyebrow{color:#ff6977}
+.marvic-contact h2{font-size:clamp(48px,5vw,66px)}
+.marvic-contact h2 em{color:var(--marvic-red)}
+.marvic-contact .contact-lead>p:not(.eyebrow){max-width:390px;color:#d9c9c8;font-size:12px;line-height:1.9;margin:25px 0 30px}
+.marvic-contact .primary-link{background:var(--marvic-red);color:white}
+.contact-details{border-top:1px solid rgba(250,250,250,.25)}
+.contact-details article{padding:22px 0;border-bottom:1px solid rgba(250,250,250,.25);display:grid;grid-template-columns:1fr 1.3fr;column-gap:20px}
+.contact-details article>span{grid-column:1/-1;color:#ff6977;font-size:8px;letter-spacing:.18em;margin-bottom:13px}
+.contact-details article>strong{font:500 21px 'Playfair Display'}
+.contact-details article>p{font-size:10px;line-height:1.8;color:#d9c9c8;margin:0}
+.contact-details article>a{grid-column:2;color:#ff6977;font-size:9px;margin-top:12px}
+.marvic-final-cta{display:flex;justify-content:space-between;align-items:center;gap:30px;padding:95px 8%;background:var(--marvic-sand);color:var(--marvic-maroon);margin:0 -5.8vw}
+.marvic-final-cta .eyebrow{color:var(--marvic-maroon)}
+.marvic-final-cta h2{font-size:clamp(45px,5vw,62px)}
+.marvic-final-cta h2 em{color:var(--marvic-red)}
+.marvic-final-cta .primary-link{background:var(--marvic-maroon);color:white;white-space:nowrap}
+.marvic-footer{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.1fr;gap:40px;padding:65px 0 25px;border-top:0;align-items:start}
+.footer-brand p{font-size:10px;color:var(--muted);line-height:1.8;max-width:230px;margin-top:20px}
+.footer-column{display:flex;flex-direction:column;align-items:flex-start;gap:13px}
+.footer-column>span{font-size:8px;letter-spacing:.2em;color:var(--accent);margin-bottom:7px}
+.footer-column>a,.footer-column>p{font-size:10px;color:var(--muted);line-height:1.8;margin:0}
+.footer-column>a:hover,.footer-bottom>a:hover{color:var(--accent)}
+.footer-bottom{grid-column:1/-1;border-top:1px solid var(--line);padding-top:22px;margin-top:20px;display:flex;justify-content:space-between;color:var(--muted);font-size:8px;letter-spacing:.08em}
+.footer-bottom>a{color:var(--text)}
+/* Scroll-led reveals; content remains visible when reduced motion is preferred. */
+@supports (animation-timeline:view()){
+ .marvic-intro,.marvic-choice-section,.marvic-experience,.marvic-contact,.marvic-final-cta{animation:marvic-section-reveal linear both;animation-timeline:view();animation-range:entry 0% cover 24%}
+}
+@keyframes marvic-section-reveal{from{opacity:.45;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.scroll-progress{display:none}.marvic-intro,.marvic-choice-section,.marvic-experience,.marvic-contact,.marvic-final-cta{animation:none!important}}
+@media(max-width:1050px){.marvic-redesign .hero{grid-template-columns:1fr 1fr}.marvic-redesign .public-room-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.marvic-contact{padding-left:7%;padding-right:7%}.marvic-footer{gap:25px}}
+@media(max-width:760px){
+ .marvic-redesign{padding:0 20px}.marvic-redesign .site-header{height:75px}.marvic-redesign .main-nav{display:none}
+ .marvic-redesign .hero{display:flex;flex-direction:column;padding:42px 0 55px;gap:28px;min-height:0}
+ .marvic-redesign .hero-copy{padding:0}.marvic-redesign .hero h1{font-size:clamp(56px,13vw,76px)}
+ .marvic-redesign .hero-visual{min-height:360px}.marvic-proof-strip{margin:0 -20px;gap:10px;padding:23px 15px}.marvic-proof-strip>div{flex-direction:column;gap:5px;text-align:center}.marvic-proof-strip strong{font-size:25px}.marvic-proof-strip span{font-size:6px;line-height:1.5}.marvic-proof-strip i{height:38px}
+ .marvic-intro{padding:78px 3% 70px}.marvic-redesign .intro-section{grid-template-columns:1fr;gap:10px}.marvic-redesign .intro-section h2{font-size:51px}
+ .marvic-choice-section{padding:65px 0 75px}.marvic-section-heading{display:block;margin:0 0 28px}.marvic-section-heading h2{font-size:49px}.marvic-section-heading>p{margin-top:18px}
+ .marvic-rate-cards{grid-template-columns:1fr;margin:0 0 65px;gap:10px}.marvic-rate-card{min-height:205px;padding:25px}
+ .marvic-booking-intro{display:block;margin:0 0 24px}.marvic-booking-intro h3{font-size:39px}.marvic-booking-intro>p{margin-top:15px}
+ .marvic-redesign .booking-wrap{padding:18px}.marvic-redesign .booking-fields{grid-template-columns:1fr 1fr;gap:18px}.marvic-redesign .booking-fields button{grid-column:1/-1}
+ .marvic-redesign .public-room-grid{grid-template-columns:1fr}.marvic-redesign .public-room-image,.marvic-redesign .public-room-placeholder{height:220px}
+ .marvic-experience{grid-template-columns:1fr;gap:30px;padding:75px 3%}.experience-image{min-height:340px}.marvic-redesign .experience-copy h2{font-size:51px}
+ .marvic-contact{margin:0 -20px;padding:70px 25px;grid-template-columns:1fr;gap:35px}.marvic-contact h2{font-size:52px}.contact-details article{grid-template-columns:1fr}.contact-details article>p{margin-top:9px}.contact-details article>a{grid-column:1}
+ .marvic-final-cta{margin:0 -20px;padding:65px 25px;display:block}.marvic-final-cta h2{font-size:51px}.marvic-final-cta .primary-link{display:inline-block;margin-top:25px}
+ .marvic-footer{grid-template-columns:1fr 1fr;padding:48px 0 22px;gap:30px 20px}.footer-brand{grid-column:1/-1}.footer-bottom{gap:15px;line-height:1.7}
+}
