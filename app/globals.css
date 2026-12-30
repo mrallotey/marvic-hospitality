@@ -393,3 +393,15 @@ html.marvic-motion-ready .marvic-redesign .marvic-motion-reveal.is-visible{
 @media(max-width:760px){
   .marvic-redesign .marvic-proof-strip{padding:18px 0}
 }
+
+/* Direct contact actions: accessible phone, email and WhatsApp routes. */
+.marvic-redesign .contact-details article>p a{
+  color:#f2d9bb;
+  white-space:nowrap;
+  transition:color .2s ease;
+}
+.marvic-redesign .contact-details article>p a:hover,
+.marvic-redesign .contact-details article>a:hover{color:#fff}
+.marvic-redesign .contact-details article>a+a{margin-top:10px}
+.marvic-redesign .marvic-footer .footer-column>a{letter-spacing:0}
+.marvic-redesign .marvic-footer .footer-column>a:hover{color:var(--accent-dark)}
