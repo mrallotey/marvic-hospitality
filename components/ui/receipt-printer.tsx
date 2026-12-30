@@ -29,7 +29,7 @@ const money = (value: number, currency: string) =>
 
 export function ReceiptPrinter({
   store, address, date, orderNumber, guestName, guestPhone, room, checkIn, checkOut,
-  nights, guests, nightlyRate, amountPaid, paymentReference, currency = "GHS", className = "",
+  nights, guests, nightlyRate, totalAmount, amountPaid, paymentMethod = "Mobile Money", paymentReference, currency = "GHS", className = "",
 }: ReceiptPrinterProps) {
   const reduceMotion = useReducedMotion();
   const [printed, setPrinted] = useState(false);
