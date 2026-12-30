@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/app/lib/prisma";
 
-const querySchema = z.object({ checkIn:z.string().date(), checkOut:z.string().date() });
+const querySchema = z.object({ checkIn:z.iso.date(), checkOut:z.iso.date() });
 export async function GET(req:NextRequest) {
   const parsed=querySchema.safeParse({checkIn:req.nextUrl.searchParams.get("checkIn"),checkOut:req.nextUrl.searchParams.get("checkOut")});
   if(!parsed.success) return NextResponse.json({error:"Provide valid arrival and departure dates."},{status:400});
