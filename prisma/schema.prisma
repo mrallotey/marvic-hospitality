@@ -1,0 +1,150 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum UserRole {
+  OWNER
+  MANAGER
+  RECEPTION
+  CASHIER
+  BAR
+  HOUSEKEEPING
+  ACCOUNTANT
+  DEVELOPER
+}
+
+enum BookingStatus {
+  PENDING_PAYMENT
+  CONFIRMED
+  CHECKED_IN
+  CHECKED_OUT
+  CANCELLED
+  EXPIRED
+}
+
+enum PaymentStatus {
+  PENDING
+  VERIFIED
+  REJECTED
+  REFUNDED
+}
+
+enum RoomStatus {
+  AVAILABLE
+  OCCUPIED
+  CLEANING
+  MAINTENANCE
+  OUT_OF_SERVICE
+}
+
+model User {
+  id              String   @id @default(cuid())
+  name            String
+  email           String   @unique
+  passwordHash    String
+  role            UserRole @default(RECEPTION)
+  active          Boolean  @default(true)
+  themePreference String   @default("system")
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  auditEvents     AuditEvent[]
+}
+
+model RoomCategory {
+  id          String   @id @default(cuid())
+  name        String
+  description String?
+  nightlyRate Decimal  @db.Decimal(10, 2)
+  bedType     String?
+  active      Boolean  @default(true)
+  rooms       Room[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Room {
+  id             String     @id @default(cuid())
+  roomNumber     String     @unique
+  categoryId     String
+  category       RoomCategory @relation(fields: [categoryId], references: [id])
+  status         RoomStatus @default(AVAILABLE)
+  notes          String?
+  bookings       Booking[]
+  createdAt      DateTime   @default(now())
+  updatedAt      DateTime   @updatedAt
+}
+
+model Guest {
+  id          String    @id @default(cuid())
+  fullName    String
+  phone       String
+  email       String?
+  bookings    Booking[]
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model Booking {
+  id              String        @id @default(cuid())
+  bookingCode     String        @unique
+  guestId         String
+  guest           Guest         @relation(fields: [guestId], references: [id])
+  roomId          String
+  room            Room          @relation(fields: [roomId], references: [id])
+  checkIn         DateTime
+  checkOut        DateTime
+  guests          Int           @default(1)
+  nightlyRate     Decimal       @db.Decimal(10, 2)
+  totalAmount     Decimal       @db.Decimal(10, 2)
+  status          BookingStatus @default(PENDING_PAYMENT)
+  holdExpiresAt   DateTime?
+  notes           String?
+  payments        Payment[]
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+  @@index([roomId, checkIn, checkOut, status])
+}
+
+model Payment {
+  id            String        @id @default(cuid())
+  bookingId     String
+  booking       Booking       @relation(fields: [bookingId], references: [id])
+  amount        Decimal       @db.Decimal(10, 2)
+  method        String
+  reference     String?
+  status        PaymentStatus @default(PENDING)
+  verifiedById  String?
+  verifiedAt    DateTime?
+  createdAt     DateTime      @default(now())
+}
+
+model BarProduct {
+  id          String   @id @default(cuid())
+  name        String
+  sku         String?  @unique
+  unit        String   @default("unit")
+  sellingPrice Decimal @db.Decimal(10, 2)
+  stockQty    Decimal  @default(0) @db.Decimal(12, 3)
+  active      Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model AuditEvent {
+  id          String   @id @default(cuid())
+  userId      String?
+  user        User?    @relation(fields: [userId], references: [id])
+  action      String
+  entityType  String
+  entityId    String?
+  details     Json?
+  createdAt   DateTime @default(now())
+  @@index([entityType, entityId])
+  @@index([createdAt])
+}
