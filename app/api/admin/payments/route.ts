@@ -1,4 +1,5 @@
 import {NextRequest,NextResponse} from "next/server";
+import {Prisma} from "@prisma/client";
 import {z} from "zod";
 import {prisma} from "@/app/lib/prisma";
 import {readSession} from "@/app/lib/session";
@@ -17,9 +18,9 @@ export async function POST(req:NextRequest){
    const booking=await tx.booking.findUnique({where:{id:parsed.data.bookingId}});
    if(!booking||["CANCELLED","EXPIRED","CHECKED_OUT"].includes(booking.status))throw new Error("BOOKING_UNAVAILABLE");
    const paid=await tx.payment.aggregate({where:{bookingId:booking.id,status:"VERIFIED"},_sum:{amount:true}});
-   const alreadyPaid=paid._sum.amount??0;const due=booking.totalAmount.minus(alreadyPaid);
+   const alreadyPaid=paid._sum.amount??new Prisma.Decimal(0);const due=booking.totalAmount.minus(alreadyPaid);
    if(due.lessThanOrEqualTo(0))throw new Error("PAID");
-   if(new (await import("@prisma/client")).Prisma.Decimal(parsed.data.amount).greaterThan(due))throw new Error("OVERPAYMENT");
+   if(new Prisma.Decimal(parsed.data.amount).greaterThan(due))throw new Error("OVERPAYMENT");
    await tx.payment.create({data:{bookingId:booking.id,amount:parsed.data.amount,method:"CASH",reference:"CASH-"+booking.bookingCode+"-"+Date.now(),status:"VERIFIED",verifiedById:session.sub,verifiedAt:new Date()}});
    const newPaid=alreadyPaid.plus(parsed.data.amount);const fullyPaid=newPaid.greaterThanOrEqualTo(booking.totalAmount);
    if(fullyPaid)await tx.booking.update({where:{id:booking.id},data:{status:"CONFIRMED",holdExpiresAt:null}});
