@@ -366,3 +366,30 @@ html.marvic-motion-ready .marvic-redesign .marvic-motion-reveal.is-visible{
   .marvic-redesign .marvic-proof-strip:before,
   .marvic-redesign .marvic-proof-strip:after{width:34px}
 }
+
+
+/* Let the highlights sit directly on the page, not inside a coloured banner. */
+.marvic-redesign .marvic-proof-strip{
+  background:transparent;
+  border-radius:0;
+  padding:22px 0;
+  color:var(--text);
+}
+.marvic-redesign .marvic-proof-strip:before{
+  background:linear-gradient(90deg,var(--bg) 0%,color-mix(in srgb,var(--bg) 0%,transparent) 100%);
+}
+.marvic-redesign .marvic-proof-strip:after{
+  background:linear-gradient(270deg,var(--bg) 0%,color-mix(in srgb,var(--bg) 0%,transparent) 100%);
+}
+.marvic-redesign .marvic-proof-group strong{
+  color:var(--accent-dark);
+}
+.marvic-redesign .marvic-proof-group span{
+  color:var(--muted);
+}
+.marvic-redesign .marvic-proof-group>i{
+  background:var(--line);
+}
+@media(max-width:760px){
+  .marvic-redesign .marvic-proof-strip{padding:18px 0}
+}
