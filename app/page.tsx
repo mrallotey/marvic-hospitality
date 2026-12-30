@@ -29,8 +29,56 @@ function TypewriterIntro() {
   </p>;
 }
 
+
+function ScrollMotion() {
+  useEffect(() => {
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const targets = document.querySelectorAll(".marvic-motion-reveal");
+    if (reduceMotion || !("IntersectionObserver" in window)) {
+      targets.forEach((el) => el.classList.add("is-visible"));
+      return;
+    }
+    document.documentElement.classList.add("marvic-motion-ready");
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -7% 0px" });
+    targets.forEach((el) => observer.observe(el));
+
+    let frame = 0;
+    const updateParallax = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(() => {
+        const y = Math.min(window.scrollY, window.innerHeight);
+        const hero = document.querySelector(".marvic-redesign .hero-visual");
+        if (hero) (hero as HTMLElement).style.setProperty("--marvic-parallax-y", `${y * 0.105}px`);
+        const experience = document.querySelector(".marvic-redesign .experience-image");
+        if (experience) {
+          const rect = experience.getBoundingClientRect();
+          const offset = (rect.top + rect.height / 2 - window.innerHeight / 2) * -0.045;
+          (experience as HTMLElement).style.setProperty("--marvic-photo-shift", `${Math.max(-22, Math.min(22, offset))}px`);
+        }
+        frame = 0;
+      });
+    };
+    window.addEventListener("scroll", updateParallax, { passive: true });
+    updateParallax();
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", updateParallax);
+      if (frame) window.cancelAnimationFrame(frame);
+      document.documentElement.classList.remove("marvic-motion-ready");
+    };
+  }, []);
+  return null;
+}
+
 export default function Home() {
-  return <main id="top" className="site-shell marvic-redesign">
+  return <main id="top" className="site-shell marvic-redesign">\n    <ScrollMotion/>
     <div className="scroll-progress" aria-hidden="true"/>
     <header className="site-header">
       <a className="brand" href="/" aria-label="MARVIC Guesthouse home"><span className="brand-mark">M</span><span><strong>MARVIC</strong><small>GUESTHOUSE · GHANA</small></span></a>
@@ -58,40 +106,40 @@ export default function Home() {
       <span className="sr-only">10 individual rooms. 2 simple nightly rates. Gbetsile, Greater Accra, Ghana.</span>
     </section>
 
-    <section className="intro-section marvic-intro" id="stay">
+    <section className="intro-section marvic-intro marvic-motion-reveal" id="stay">
       <div><p className="eyebrow">A PLACE TO FEEL AT EASE</p><h2>More than a room.<br/><em>A welcome.</em></h2></div>
       <div className="intro-text"><p>Whether your journey brings you to Gbetsile for work, family or a little time away, MARVIC Guesthouse offers a comfortable place to settle in and make the most of your stay.</p><a href="#rooms" className="under-link">Explore the rooms <span>↗</span></a></div>
     </section>
 
     <section className="marvic-choice-section" id="rooms">
-      <div className="marvic-section-heading"><div><p className="eyebrow">A ROOM FOR YOUR STAY</p><h2>Choose the room.<br/><em>Make it yours.</em></h2></div><p>Ten individually listed rooms, clear nightly rates and a straightforward way to request your stay.</p></div>
+      <div className="marvic-section-heading marvic-motion-reveal"><div><p className="eyebrow">A ROOM FOR YOUR STAY</p><h2>Choose the room.<br/><em>Make it yours.</em></h2></div><p>Ten individually listed rooms, clear nightly rates and a straightforward way to request your stay.</p></div>
       <div className="marvic-rate-cards">
-        <article className="marvic-rate-card"><span>ROOMS 01—05</span><strong>GHS 200</strong><small>PER ROOM · PER NIGHT</small><a href="#reserve">Explore availability <b>↗</b></a></article>
-        <article className="marvic-rate-card featured"><span>ROOMS 06—10</span><strong>GHS 250</strong><small>PER ROOM · PER NIGHT</small><a href="#reserve">Explore availability <b>↗</b></a></article>
+        <article className="marvic-rate-card marvic-motion-reveal"><span>ROOMS 01—05</span><strong>GHS 200</strong><small>PER ROOM · PER NIGHT</small><a href="#reserve">Explore availability <b>↗</b></a></article>
+        <article className="marvic-rate-card featured marvic-motion-reveal"><span>ROOMS 06—10</span><strong>GHS 250</strong><small>PER ROOM · PER NIGHT</small><a href="#reserve">Explore availability <b>↗</b></a></article>
       </div>
-      <div className="marvic-booking-intro"><div><p className="eyebrow">YOUR STAY STARTS HERE</p><h3>Check dates.<br/><em>Select your room.</em></h3></div><p>Choose your arrival and departure dates to see the individual rooms available for your visit. Then send your details to request a reservation.</p></div>
+      <div className="marvic-booking-intro marvic-motion-reveal"><div><p className="eyebrow">YOUR STAY STARTS HERE</p><h3>Check dates.<br/><em>Select your room.</em></h3></div><p>Choose your arrival and departure dates to see the individual rooms available for your visit. Then send your details to request a reservation.</p></div>
       <BookingWidget/>
     </section>
 
     <section className="marvic-experience" aria-label="The MARVIC experience">
-      <div className="experience-image"><span>THE MARVIC EXPERIENCE</span></div>
-      <div className="experience-copy"><p className="eyebrow">THOUGHTFUL COMFORT</p><h2>Settle in.<br/><em>Slow down.</em></h2><p>A comfortable base, a warm welcome and the essentials for an easier stay. We look forward to welcoming you.</p><a className="under-link" href="#reserve">Make a reservation enquiry <span>↗</span></a></div>
+      <div className="experience-image marvic-motion-reveal"><span>THE MARVIC EXPERIENCE</span></div>
+      <div className="experience-copy marvic-motion-reveal"><p className="eyebrow">THOUGHTFUL COMFORT</p><h2>Settle in.<br/><em>Slow down.</em></h2><p>A comfortable base, a warm welcome and the essentials for an easier stay. We look forward to welcoming you.</p><a className="under-link" href="#reserve">Make a reservation enquiry <span>↗</span></a></div>
     </section>
 
     <section className="marvic-contact" id="location">
-      <div className="contact-lead"><p className="eyebrow">COME FIND US</p><h2>Your next stop<br/>is <em>MARVIC.</em></h2><p>We are in Gbetsile, Samko, Greater Accra, Ghana. Get in touch through a reservation request or plan your route to the guesthouse.</p><a className="primary-link" href="https://www.google.com/maps/search/?api=1&query=MARVIC+Guesthouse+Gbetsile+Ghana" target="_blank" rel="noreferrer">Get directions <span>↗</span></a></div>
+      <div className="contact-lead marvic-motion-reveal"><p className="eyebrow">COME FIND US</p><h2>Your next stop<br/>is <em>MARVIC.</em></h2><p>We are in Gbetsile, Samko, Greater Accra, Ghana. Get in touch through a reservation request or plan your route to the guesthouse.</p><a className="primary-link" href="https://www.google.com/maps/search/?api=1&query=MARVIC+Guesthouse+Gbetsile+Ghana" target="_blank" rel="noreferrer">Get directions <span>↗</span></a></div>
       <div className="contact-details">
-        <article><span>01 / LOCATION</span><strong>MARVIC Guesthouse</strong><p>Gbetsile, Samko<br/>Greater Accra, Ghana</p><a href="https://www.google.com/maps/search/?api=1&query=MARVIC+Guesthouse+Gbetsile+Ghana" target="_blank" rel="noreferrer">Open map ↗</a></article>
-        <article><span>02 / RESERVATIONS</span><strong>Plan your stay</strong><p>Choose your dates and preferred room. Send your details and our team can follow up to verify your reservation.</p><a href="#reserve">Start a booking request ↗</a></article>
-        <article><span>03 / ON THE PROPERTY</span><strong>Rooms & bar</strong><p>Ten individually bookable rooms and an on-site bar.</p><a href="#rooms">View room rates ↗</a></article>
+        <article className="marvic-motion-reveal"><span>01 / LOCATION</span><strong>MARVIC Guesthouse</strong><p>Gbetsile, Samko<br/>Greater Accra, Ghana</p><a href="https://www.google.com/maps/search/?api=1&query=MARVIC+Guesthouse+Gbetsile+Ghana" target="_blank" rel="noreferrer">Open map ↗</a></article>
+        <article className="marvic-motion-reveal"><span>02 / RESERVATIONS</span><strong>Plan your stay</strong><p>Choose your dates and preferred room. Send your details and our team can follow up to verify your reservation.</p><a href="#reserve">Start a booking request ↗</a></article>
+        <article className="marvic-motion-reveal"><span>03 / ON THE PROPERTY</span><strong>Rooms & bar</strong><p>Ten individually bookable rooms and an on-site bar.</p><a href="#rooms">View room rates ↗</a></article>
       </div>
     </section>
 
-    <section className="marvic-final-cta"><div><p className="eyebrow">WE LOOK FORWARD TO WELCOMING YOU</p><h2>Ready to feel<br/><em>at home?</em></h2></div><a className="primary-link" href="#reserve">Reserve your room <span>↗</span></a></section>
+    <section className="marvic-final-cta marvic-motion-reveal"><div><p className="eyebrow">WE LOOK FORWARD TO WELCOMING YOU</p><h2>Ready to feel<br/><em>at home?</em></h2></div><a className="primary-link" href="#reserve">Reserve your room <span>↗</span></a></section>
 
     <footer className="site-footer marvic-footer">
-      <div className="footer-brand"><a className="brand" href="/"><span className="brand-mark">M</span><span><strong>MARVIC</strong><small>GUESTHOUSE · GHANA</small></span></a><p>A welcoming place to pause, settle in and feel at home.</p></div>
-      <div className="footer-column"><span>EXPLORE</span><a href="#stay">The stay</a><a href="#rooms">Rooms & rates</a><a href="#reserve">Make a reservation</a></div>
+      <div className="footer-brand marvic-motion-reveal"><a className="brand" href="/"><span className="brand-mark">M</span><span><strong>MARVIC</strong><small>GUESTHOUSE · GHANA</small></span></a><p>A welcoming place to pause, settle in and feel at home.</p></div>
+      <div className="footer-column marvic-motion-reveal"><span>EXPLORE</span><a href="#stay">The stay</a><a href="#rooms">Rooms & rates</a><a href="#reserve">Make a reservation</a></div>
       <div className="footer-column"><span>VISIT</span><p>Gbetsile, Samko<br/>Greater Accra, Ghana</p><a href="https://www.google.com/maps/search/?api=1&query=MARVIC+Guesthouse+Gbetsile+Ghana" target="_blank" rel="noreferrer">Get directions ↗</a></div>
       <div className="footer-column"><span>RESERVATIONS</span><p>Choose your dates and preferred room through our booking request.</p><a href="#reserve">Book your stay ↗</a></div>
       <div className="footer-bottom"><span>© {new Date().getFullYear()} MARVIC Guesthouse. All rights reserved.</span><a href="#top" onClick={e=>{e.preventDefault();window.scrollTo({top:0,behavior:"smooth"});}}>Back to top ↑</a></div>
