@@ -6,7 +6,13 @@ const schema=z.object({
   bookingCode:z.string().trim().toUpperCase().regex(/^MV-[A-F0-9]{8}$/),
   phone:z.string().trim().min(7).max(30)
 });
-const digits=(value:string)=>value.replace(/\D/g,"");
+const digits=(value:string)=>{
+  let normalized=value.replace(/\D/g,"");
+  // Treat Ghana local (0XXXXXXXXX) and international (+233XXXXXXXXX) formats as equivalent.
+  if(normalized.startsWith("233")) normalized=normalized.slice(3);
+  if(normalized.startsWith("0")) normalized=normalized.slice(1);
+  return normalized;
+};
 
 export async function GET(req:NextRequest){
   const parsed=schema.safeParse({
