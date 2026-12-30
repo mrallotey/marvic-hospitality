@@ -42,7 +42,9 @@ export function BookingLookup(){
       const response=await fetch("/api/booking-status?"+params.toString(),{cache:"no-store"});
       const data=await response.json();
       if(!response.ok)throw new Error(data.error||"Booking details could not be retrieved.");
-      const found:Booking[]=data.bookings|| (data.booking?[data.booking]:[]);\n      setMatches(found);\n      if(found.length===1)setBooking(found[0]);
+      const found:Booking[]=data.bookings|| (data.booking?[data.booking]:[]);
+      setMatches(found);
+      if(found.length===1)setBooking(found[0]);
     }catch(err){setError(err instanceof Error?err.message:"Booking details could not be retrieved.");}
     finally{setBusy(false);}
   }
@@ -57,7 +59,8 @@ export function BookingLookup(){
       <label>BOOKING PHONE NUMBER<input value={phone} onChange={e=>setPhone(e.target.value)} placeholder="Phone number used to book" inputMode="tel" autoComplete="tel"/></label>
       <button type="submit" disabled={busy}>{busy?"Checking…":"Check booking"} <span>↗</span></button>
     </form>
-    {error&&<p className="lookup-error" role="alert">{error}</p>}\n    {matches.length>1&&<div className="lookup-matches"><p>We found {matches.length} bookings for this number. Select the booking you want to view.</p>{matches.map(item=><button type="button" key={item.bookingCode} onClick={()=>setBooking(item)}>{item.bookingCode} · Room {item.roomNumber} · {dateLabel(item.checkIn)} – {dateLabel(item.checkOut)} <span>{labels[item.status]||item.status}</span></button>)}</div>}
+    {error&&<p className="lookup-error" role="alert">{error}</p>}
+    {matches.length>1&&<div className="lookup-matches"><p>We found {matches.length} bookings for this number. Select the booking you want to view.</p>{matches.map(item=><button type="button" key={item.bookingCode} onClick={()=>setBooking(item)}>{item.bookingCode} · Room {item.roomNumber} · {dateLabel(item.checkIn)} – {dateLabel(item.checkOut)} <span>{labels[item.status]||item.status}</span></button>)}</div>}
     {booking&&<div className="lookup-result" aria-live="polite">
       <div className="lookup-result-top"><div><span className="eyebrow">RESERVATION · {booking.bookingCode}</span><h4>Room {booking.roomNumber} · {booking.roomCategory}</h4></div><span className={"lookup-status "+status.toLowerCase()}>{labels[status]||status.replaceAll("_"," ")}</span></div>
       <p className="lookup-explanation">{explanations[status]||"Please contact the guesthouse for an update on your reservation."}</p>
