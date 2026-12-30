@@ -11,7 +11,8 @@ const schema=z.object({
   checkIn:z.iso.date(),
   checkOut:z.iso.date(),
   guests:z.number().int().min(1).max(8),
-  paymentMethod:z.enum(["MOBILE_MONEY","CASH"]).default("MOBILE_MONEY"),\n  momoReference:z.string().trim().max(100).optional()
+  paymentMethod:z.enum(["MOBILE_MONEY","CASH"]).default("MOBILE_MONEY"),
+  momoReference:z.string().trim().max(100).optional()
 });
 export async function POST(req:NextRequest) {
   const parsed=schema.safeParse(await req.json().catch(()=>null));
