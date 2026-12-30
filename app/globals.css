@@ -405,3 +405,61 @@ html.marvic-motion-ready .marvic-redesign .marvic-motion-reveal.is-visible{
 .marvic-redesign .contact-details article>a+a{margin-top:10px}
 .marvic-redesign .marvic-footer .footer-column>a{letter-spacing:0}
 .marvic-redesign .marvic-footer .footer-column>a:hover{color:var(--accent-dark)}
+
+
+/* MARVIC room gallery — softer, more editorial proportions */
+.marvic-redesign .public-room-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:34px 30px;
+}
+.marvic-redesign .public-room-card{
+  border:0;
+  border-radius:18px;
+  overflow:hidden;
+  background:transparent;
+  box-shadow:none;
+}
+.marvic-redesign .public-room-card:hover{
+  transform:translateY(-3px);
+  box-shadow:none;
+}
+.marvic-redesign .public-room-card.selected{
+  outline:1px solid var(--accent);
+  outline-offset:7px;
+  box-shadow:none;
+}
+.marvic-redesign .public-room-image,
+.marvic-redesign .public-room-placeholder{
+  height:auto;
+  aspect-ratio: 5 / 4;
+  border-radius:16px;
+  overflow:hidden;
+}
+.marvic-redesign .public-room-info{padding:17px 3px 5px}
+.marvic-redesign .public-room-top{margin-bottom:3px}
+.marvic-redesign .public-room-info h4{font-size:25px;margin:9px 0 7px}
+.marvic-redesign .public-room-info>p{min-height:0;max-width:440px;font-size:11px}
+.marvic-redesign .room-amenities{gap:7px;margin-top:13px}
+.marvic-redesign .room-amenities span{
+  border:0;
+  border-radius:30px;
+  background:color-mix(in srgb,var(--text) 6%,var(--bg));
+  padding:7px 10px;
+  font-size:8px;
+}
+.marvic-redesign .public-room-bottom{
+  border-top:0;
+  margin-top:16px;
+  padding-top:0;
+}
+.marvic-redesign .public-room-bottom>strong{font-size:22px}
+.marvic-redesign .public-room-bottom button{
+  border-radius:30px;
+  padding:12px 17px;
+}
+@media(max-width:680px){
+  .marvic-redesign .public-room-grid{grid-template-columns:1fr;gap:28px}
+  .marvic-redesign .public-room-image,
+  .marvic-redesign .public-room-placeholder{aspect-ratio: 5 / 4;height:auto}
+  .marvic-redesign .public-room-info{padding:14px 2px 4px}
+}
