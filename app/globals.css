@@ -765,3 +765,7 @@ html.marvic-motion-ready .marvic-redesign .marvic-motion-reveal.is-visible{
     padding:0 13px;
   }
 }
+
+
+/* Remove the thin scroll-progress strip above the public header. */
+.marvic-redesign .scroll-progress{display:none!important}
