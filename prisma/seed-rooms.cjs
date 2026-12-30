@@ -25,12 +25,12 @@ async function main() {
       const existing = await prisma.room.findUnique({ where: { roomNumber } });
       if (!existing) {
         await prisma.room.create({
-          data: { roomNumber, categoryId: category.id, status: "AVAILABLE", description: null, imageUrl: null, amenities: [] }
+          data: { roomNumber, categoryId: category.id, nightlyRate: plan.rate, status: "AVAILABLE", description: null, imageUrl: null, amenities: [] }
         });
       } else {
         const bookingCount = await prisma.booking.count({ where: { roomId: existing.id } });
         if (bookingCount === 0 && existing.categoryId !== category.id) {
-          await prisma.room.update({ where: { id: existing.id }, data: { categoryId: category.id } });
+          await prisma.room.update({ where: { id: existing.id }, data: { categoryId: category.id, nightlyRate: plan.rate } });
         }
       }
     }
