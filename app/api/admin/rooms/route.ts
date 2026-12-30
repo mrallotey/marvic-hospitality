@@ -28,7 +28,7 @@ export async function PATCH(req:NextRequest){
  const body=await req.json().catch(()=>null);const category=updateCategorySchema.safeParse(body);const room=updateRoomSchema.safeParse(body);
  try{
   if(category.success){const {id,action,...data}=category.data;await prisma.roomCategory.update({where:{id},data});await prisma.auditEvent.create({data:{userId:session.sub,action:"UPDATE",entityType:"ROOM_CATEGORY",entityId:id}});return NextResponse.json({ok:true});}
-  if(room.success){const {id,action,...data}=room.data;await prisma.room.update({where:{id},data});await prisma.auditEvent.create({data:{userId:session.sub,action:"UPDATE",entityType:"ROOM",entityId:id}});return NextResponse.json({ok:true});}
+  if(room.success){const {id,action,...data}=room.data;if(data.status==="AVAILABLE"){const now=new Date();const occupied=await prisma.booking.count({where:{roomId:id,status:{in:["CONFIRMED","CHECKED_IN"]},checkIn:{lte:now},checkOut:{gt:now}}});if(occupied>0)return NextResponse.json({error:"This room has an active guest booking and cannot be marked available."},{status:409});}await prisma.room.update({where:{id},data});await prisma.auditEvent.create({data:{userId:session.sub,action:"UPDATE",entityType:"ROOM",entityId:id}});return NextResponse.json({ok:true});}
   return NextResponse.json({error:"Invalid room update."},{status:400});
  }catch{return NextResponse.json({error:"Could not update the room setup."},{status:409});}
 }
