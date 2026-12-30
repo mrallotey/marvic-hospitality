@@ -6,7 +6,7 @@ const schema=z.object({
   bookingCode:z.string().trim().toUpperCase().regex(/^MV-[A-F0-9]{8}$/),
   phone:z.string().trim().min(7).max(30)
 });
-const digits=(value:string)=>value.replace(/\\D/g,"");
+const digits=(value:string)=>value.replace(/\D/g,"");
 
 export async function GET(req:NextRequest){
   const parsed=schema.safeParse({
