@@ -54,7 +54,8 @@ export default function Home() {
     </section>
 
     <section className="marvic-proof-strip" aria-label="Guesthouse highlights">
-      <div><strong>10</strong><span>INDIVIDUAL ROOMS</span></div><i/><div><strong>2</strong><span>SIMPLE NIGHTLY RATES</span></div><i/><div><strong>Gbetsile</strong><span>GREATER ACCRA, GHANA</span></div>
+      <div className="marvic-proof-track" aria-hidden="true"><div className="marvic-proof-group"><div><strong>10</strong><span>INDIVIDUAL ROOMS</span></div><i/><div><strong>2</strong><span>SIMPLE NIGHTLY RATES</span></div><i/><div><strong>Gbetsile</strong><span>GREATER ACCRA, GHANA</span></div></div><div className="marvic-proof-group"><div><strong>10</strong><span>INDIVIDUAL ROOMS</span></div><i/><div><strong>2</strong><span>SIMPLE NIGHTLY RATES</span></div><i/><div><strong>Gbetsile</strong><span>GREATER ACCRA, GHANA</span></div></div></div>
+      <span className="sr-only">10 individual rooms. 2 simple nightly rates. Gbetsile, Greater Accra, Ghana.</span>
     </section>
 
     <section className="intro-section marvic-intro" id="stay">
