@@ -30,7 +30,7 @@ function TypewriterIntro() {
 }
 
 export default function Home() {
-  return <main className="site-shell marvic-redesign">
+  return <main id="top" className="site-shell marvic-redesign">
     <div className="scroll-progress" aria-hidden="true"/>
     <header className="site-header">
       <a className="brand" href="/" aria-label="MARVIC Guesthouse home"><span className="brand-mark">M</span><span><strong>MARVIC</strong><small>GUESTHOUSE · GHANA</small></span></a>
