@@ -49,13 +49,13 @@ Required environment variables are listed in `.env.example`. Never commit real e
 
 1. Set the first owner account using the one-time setup page at `/admin/setup`.
 2. Sign in at `/admin/login`.
-3. Create the actual room categories using the confirmed GHS 200 and GHS 250 rates.
-4. Enter the ten real room numbers and map them to the correct categories.
+3. The application initializes ten room records automatically: Rooms 1–5 at GHS 200 per night and Rooms 6–10 at GHS 250 per night. The startup seed is idempotent and does not create guest or booking records.
+4. In Rooms & Rates, update each room with owner-approved photographs, room descriptions, amenities and any later rate/category changes.
 5. Add approved bar products and opening stock.
 6. Add staff accounts and confirm their permissions.
-7. Replace illustrative website imagery with property photographs approved by the owner.
+7. Confirm the guesthouse Mobile Money instructions and booking policy before accepting live guest payments.
 
-No sample guests, reservations, payments, room numbers or bar stock are seeded.
+No sample guests, reservations, payments or bar stock are seeded. The ten room records are the actual property inventory configured from the agreed 5/5 rate split.
 
 ## Booking and payment safeguards
 
