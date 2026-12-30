@@ -30,7 +30,8 @@ export async function POST(req:NextRequest) {
       if(!room) throw new Error("NO_AVAILABILITY");
       const nights=Math.ceil((checkOut.getTime()-checkIn.getTime())/86400000);
       const total=category.nightlyRate.mul(nights);
-      const guest=await tx.guest.create({data:{fullName:input.fullName,phone:input.phone,email:input.email||null}});
+      const existingGuest=await tx.guest.findFirst({where:{phone:input.phone}});
+      const guest=existingGuest?await tx.guest.update({where:{id:existingGuest.id},data:{fullName:input.fullName,email:input.email||existingGuest.email}}):await tx.guest.create({data:{fullName:input.fullName,phone:input.phone,email:input.email||null}});
       const code="MV-"+randomBytes(4).toString("hex").toUpperCase();
       const created=await tx.booking.create({data:{bookingCode:code,guestId:guest.id,roomId:room.id,checkIn,checkOut,guests:input.guests,nightlyRate:category.nightlyRate,totalAmount:total,status:"PENDING_PAYMENT",holdExpiresAt:new Date(Date.now()+15*60*1000)}});
       await tx.payment.create({data:{bookingId:created.id,amount:total,method:"MOBILE_MONEY",reference:input.momoReference||null,status:"PENDING"}});
