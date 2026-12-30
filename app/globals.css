@@ -719,3 +719,49 @@ html.marvic-motion-ready .marvic-redesign .marvic-motion-reveal.is-visible{
   }
   .marvic-redesign .header-actions > .nav-book{margin-right:0}
 }
+
+
+/* Match the MARVIC header to the deep maroon contact section. */
+.marvic-redesign .site-header{
+  background:var(--marvic-maroon);
+  color:#fafafa;
+  border-bottom:0;
+  width:calc(100% + 11.6vw);
+  margin-left:-5.8vw;
+  padding:0 5.8vw;
+}
+.marvic-redesign .site-header .brand strong,
+.marvic-redesign .site-header .brand small{color:#fafafa}
+.marvic-redesign .site-header .brand-mark{
+  border-color:#d9bd91;
+  color:#d9bd91;
+}
+.marvic-redesign .site-header .main-nav{color:rgba(250,250,250,.78)}
+.marvic-redesign .site-header .main-nav a:hover{color:#d9bd91}
+.marvic-redesign .header-actions > .theme-switch{
+  background:var(--marvic-maroon);
+  border-color:rgba(255,255,255,.28);
+  box-shadow:0 5px 22px rgba(0,0,0,.2);
+}
+.marvic-redesign .header-actions > .theme-switch button{color:rgba(255,255,255,.78)}
+.marvic-redesign .header-actions > .theme-switch button.selected{
+  background:#fafafa;
+  color:var(--marvic-maroon);
+}
+@media(max-width:760px){
+  .marvic-redesign .site-header{
+    width:calc(100% + 40px);
+    margin-left:-20px;
+    padding:0 20px;
+  }
+  .marvic-redesign .header-actions > .theme-switch{
+    background:var(--marvic-maroon);
+  }
+}
+@media(max-width:390px){
+  .marvic-redesign .site-header{
+    width:calc(100% + 26px);
+    margin-left:-13px;
+    padding:0 13px;
+  }
+}
