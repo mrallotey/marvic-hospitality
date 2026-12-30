@@ -7,7 +7,7 @@ const schema=z.object({
   phone:z.string().trim().min(7).max(30).optional().or(z.literal(""))
 }).refine(v=>!!v.bookingCode||!!v.phone,{message:"Enter a booking reference or phone number."});
 const digits=(value:string)=>{
-  let normalized=value.replace(/\\D/g,"");
+  let normalized=value.replace(/\D/g,"");
   if(normalized.startsWith("233")) normalized=normalized.slice(3);
   if(normalized.startsWith("0")) normalized=normalized.slice(1);
   return normalized;
