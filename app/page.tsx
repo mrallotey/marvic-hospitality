@@ -1,8 +1,35 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ThemeToggle } from "./components/theme-toggle";
 import { BookingWidget } from "./components/booking-widget";
+
+const welcomeCopy = "A welcoming place to pause, settle in and feel at home. Discover considered comfort at MARVIC Guesthouse.";
+
+function TypewriterIntro() {
+  const [visibleCount, setVisibleCount] = useState(0);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setVisibleCount(welcomeCopy.length);
+      return;
+    }
+    let count = 0;
+    const startDelay = window.setTimeout(() => {
+      const typing = window.setInterval(() => {
+        count += 1;
+        setVisibleCount(count);
+        if (count >= welcomeCopy.length) window.clearInterval(typing);
+      }, 27);
+    }, 420);
+    return () => window.clearTimeout(startDelay);
+  }, []);
+
+  return <p className="hero-intro hero-intro-typewriter" aria-label={welcomeCopy}>
+    <span aria-hidden="true">{welcomeCopy.slice(0, visibleCount)}</span>
+    {visibleCount < welcomeCopy.length && <span className="typewriter-caret" aria-hidden="true" />}
+  </p>;
+}
 
 export default function Home() {
   return <main className="site-shell">
@@ -16,7 +43,7 @@ export default function Home() {
       <div className="hero-copy">
         <p className="eyebrow"><span></span> GBETSILE · GREATER ACCRA</p>
         <h1>A quieter kind<br/>of <em>escape.</em></h1>
-        <p className="hero-intro hero-intro-reveal">A welcoming place to pause, settle in and feel at home. Discover considered comfort at MARVIC Guesthouse.</p>
+        <TypewriterIntro />
         <div className="hero-links"><a className="primary-link" href="#reserve">Plan your stay <span>↗</span></a><a className="text-link" href="#stay">Explore the guesthouse <span>↓</span></a></div>
         <div className="hero-note"><span className="note-line"></span><span>YOUR STAY, MADE SIMPLE</span></div>
       </div>
