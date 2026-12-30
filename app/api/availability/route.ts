@@ -17,7 +17,7 @@ export async function GET(req:NextRequest) {
       category:{select:{id:true,name:true,description:true,nightlyRate:true,bedType:true}},
       bookings:{where:{
         checkIn:{lt:end},checkOut:{gt:start},
-        OR:[{status:{in:["CONFIRMED","CHECKED_IN"]}},{status:"PENDING_PAYMENT",holdExpiresAt:{gt:now}}]
+        OR:[{status:{in:["CONFIRMED","CHECKED_IN"]}},{status:"PENDING_PAYMENT",OR:[{holdExpiresAt:null},{holdExpiresAt:{gt:now}}]}]
       },select:{id:true}}
     },
     orderBy:{roomNumber:"asc"}
