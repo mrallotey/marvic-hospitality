@@ -61,3 +61,46 @@
 .typewriter-caret{display:inline-block;width:1px;height:1.05em;margin-left:3px;vertical-align:-.16em;background:var(--accent-dark);animation:marvic-caret-blink .8s steps(2,start) infinite}
 @keyframes marvic-caret-blink{to{visibility:hidden}}
 @media(prefers-reduced-motion:reduce){.typewriter-caret{display:none}.hero-intro-typewriter{min-height:0}}
+
+
+/* Public room catalogue and individual room booking */
+.room-catalogue{padding-top:24px}
+.room-catalogue-heading{display:flex;align-items:end;justify-content:space-between;margin-bottom:18px}
+.room-catalogue-heading h3,.selected-room-form h3{font:500 28px 'Playfair Display';margin:8px 0 0}
+.room-catalogue-heading>span{font-size:9px;color:var(--muted);letter-spacing:.14em}
+.public-room-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.public-room-card{min-width:0;border:1px solid var(--line);background:var(--bg);transition:border-color .2s,transform .2s}
+.public-room-card.selected{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.public-room-image,.public-room-placeholder{display:block;width:100%;height:180px;object-fit:cover}
+.public-room-placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;background:linear-gradient(145deg,#3b3932,#1d1e1a);color:#e8dfd0}
+.public-room-placeholder span{font-size:8px;letter-spacing:.28em;color:#c5a36c}
+.public-room-placeholder strong{font:500 27px 'Playfair Display';letter-spacing:.06em}
+.public-room-placeholder small{font-size:7px;letter-spacing:.17em;color:#aaa396}
+.public-room-info{padding:16px}
+.public-room-top{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.public-room-top>span{font-size:8px;letter-spacing:.18em;color:var(--muted)}
+.public-room-top>small{font-size:8px;color:var(--muted)}
+.public-room-top .room-available{color:#60856b}
+.public-room-top .room-unavailable{color:#b56f60}
+.public-room-info h4{font:500 21px 'Playfair Display';margin:10px 0 7px}
+.public-room-info>p{min-height:48px;color:var(--muted);font-size:10px;line-height:1.7;margin:0}
+.room-amenities{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.room-amenities span{font-size:7px;color:var(--muted);border:1px solid var(--line);padding:5px 7px}
+.public-room-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--line);margin-top:14px;padding-top:13px}
+.public-room-bottom>strong{font:500 19px 'Playfair Display';white-space:nowrap}
+.public-room-bottom>strong small{font:8px 'DM Sans';color:var(--muted)}
+.public-room-bottom button{border:0;background:var(--ink);color:var(--bg);padding:10px 11px;font-size:8px;white-space:nowrap;cursor:pointer}
+.public-room-bottom button span{margin-left:8px;color:var(--accent)}
+.public-room-bottom button:disabled{opacity:.4;cursor:not-allowed}
+.selected-room-form{margin-top:25px;padding:22px;border:1px solid var(--accent);background:color-mix(in srgb,var(--accent) 5%,var(--surface))}
+.selected-room-form h3{font-size:24px;margin:8px 0 20px}
+.room-editor{display:flex;flex-direction:column;gap:9px;min-width:0}
+.room-editor label{display:grid;gap:6px;font-size:8px;color:var(--muted);letter-spacing:.1em}
+.room-editor input,.room-editor textarea,.room-editor select{width:100%;min-width:0;background:transparent;border:1px solid var(--line);padding:9px;color:var(--text);font:10px 'DM Sans';letter-spacing:0}
+.room-editor textarea{min-height:68px;resize:vertical}
+.room-admin-image,.room-admin-placeholder{width:100%;height:125px;object-fit:cover}
+.room-admin-placeholder{display:grid;place-content:center;text-align:center;gap:7px;background:linear-gradient(145deg,#3b3932,#1d1e1a);color:#e8dfd0;font:500 23px 'Playfair Display'}
+.room-admin-placeholder small{font:7px 'DM Sans';letter-spacing:.16em;color:#c5a36c}
+.room-category-forms{margin-top:18px}
+@media(max-width:1000px){.public-room-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.room-admin-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.public-room-grid{grid-template-columns:1fr}.public-room-image,.public-room-placeholder{height:205px}.public-room-info>p{min-height:0}.room-catalogue-heading h3{font-size:24px}.room-admin-grid{grid-template-columns:1fr}.room-admin-image,.room-admin-placeholder{height:170px}.selected-room-form{padding:16px}}
