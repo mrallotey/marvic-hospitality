@@ -8,6 +8,27 @@ export async function GET(){
  const payments=await prisma.payment.findMany({include:{booking:{include:{guest:true,room:{include:{category:true}}}}},orderBy:{createdAt:"desc"},take:100});
  return NextResponse.json({payments:payments.map(p=>({...p,amount:p.amount.toString(),booking:{...p.booking,totalAmount:p.booking.totalAmount.toString(),nightlyRate:p.booking.nightlyRate.toString(),guest:p.booking.guest,room:p.booking.room}}))});
 }
+export async function POST(req:NextRequest){
+ const session=await readSession();if(!session||!roles.includes(session.role))return NextResponse.json({error:"Unauthorised"},{status:403});
+ const parsed=z.object({bookingId:z.string().min(1),amount:z.number().positive().max(100000)}).safeParse(await req.json().catch(()=>null));
+ if(!parsed.success)return NextResponse.json({error:"Enter a valid cash amount."},{status:400});
+ try{
+  const result=await prisma.$transaction(async tx=>{
+   const booking=await tx.booking.findUnique({where:{id:parsed.data.bookingId}});
+   if(!booking||["CANCELLED","EXPIRED","CHECKED_OUT"].includes(booking.status))throw new Error("BOOKING_UNAVAILABLE");
+   const paid=await tx.payment.aggregate({where:{bookingId:booking.id,status:"VERIFIED"},_sum:{amount:true}});
+   const alreadyPaid=paid._sum.amount??0;const due=booking.totalAmount.minus(alreadyPaid);
+   if(due.lessThanOrEqualTo(0))throw new Error("PAID");
+   if(new (await import("@prisma/client")).Prisma.Decimal(parsed.data.amount).greaterThan(due))throw new Error("OVERPAYMENT");
+   await tx.payment.create({data:{bookingId:booking.id,amount:parsed.data.amount,method:"CASH",reference:"CASH-"+booking.bookingCode+"-"+Date.now(),status:"VERIFIED",verifiedById:session.sub,verifiedAt:new Date()}});
+   const newPaid=alreadyPaid.plus(parsed.data.amount);const fullyPaid=newPaid.greaterThanOrEqualTo(booking.totalAmount);
+   if(fullyPaid)await tx.booking.update({where:{id:booking.id},data:{status:"CONFIRMED",holdExpiresAt:null}});
+   await tx.auditEvent.create({data:{userId:session.sub,action:"CASH_PAYMENT_RECEIVED",entityType:"BOOKING",entityId:booking.id,details:{amount:parsed.data.amount,fullyPaid}}});
+   return {ok:true,paidAmount:newPaid.toString(),balanceDue:booking.totalAmount.minus(newPaid).toString(),fullyPaid};
+  });
+  return NextResponse.json(result);
+ }catch(e){const m=e instanceof Error?e.message:"";const error=m==="BOOKING_UNAVAILABLE"?"This booking cannot receive payments.":m==="PAID"?"This booking is already paid in full.":m==="OVERPAYMENT"?"Cash received cannot exceed the outstanding balance.":"Could not record the cash payment.";return NextResponse.json({error},{status:m==="BOOKING_UNAVAILABLE"?404:409});}
+}
 export async function PATCH(req:NextRequest){
  const session=await readSession();if(!session||!roles.includes(session.role))return NextResponse.json({error:"Unauthorised"},{status:403});
  const parsed=z.object({paymentId:z.string().min(1),decision:z.enum(["VERIFIED","REJECTED"])}).safeParse(await req.json().catch(()=>null));
