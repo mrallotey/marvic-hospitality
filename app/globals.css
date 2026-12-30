@@ -874,3 +874,103 @@ body:has(.marvic-redesign)::-webkit-scrollbar{
   .marvic-receipt-content{padding:5mm 3mm!important;font-size:9pt!important}
   .marvic-printer-shell,.marvic-receipt-actions,.marvic-confirmed-receipt-heading{display:none!important}
 }
+
+
+/* Booking lookup: one calm surface, no nested result cards. */
+.marvic-redesign .lookup-result{
+  margin-top:28px;
+  padding:24px 0 0;
+  border:0;
+  border-top:1px solid var(--line);
+  border-radius:0;
+  background:transparent;
+}
+.marvic-redesign .lookup-result-top{
+  align-items:flex-start;
+  flex-wrap:wrap;
+  gap:12px 22px;
+}
+.marvic-redesign .lookup-result-top h4{
+  margin:8px 0 0;
+  font-family:'Playfair Display',serif;
+  font-size:clamp(21px,2.2vw,27px);
+  font-weight:500;
+  letter-spacing:-.02em;
+}
+.marvic-redesign .lookup-status{
+  padding:0;
+  border-radius:0;
+  background:transparent;
+  color:var(--marvic-maroon);
+  font-size:10px;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.marvic-redesign .lookup-status.confirmed,
+.marvic-redesign .lookup-status.checked_in{
+  background:transparent;
+  color:#287c53;
+}
+.marvic-redesign .lookup-status.cancelled,
+.marvic-redesign .lookup-status.expired{
+  background:transparent;
+  color:#a73535;
+}
+.marvic-redesign .lookup-explanation{
+  max-width:720px;
+  margin:13px 0 22px;
+  font-size:12px;
+  line-height:1.75;
+}
+.marvic-redesign .lookup-facts{
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:18px;
+  padding:18px 0;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+}
+.marvic-redesign .lookup-facts div{gap:7px}
+.marvic-redesign .lookup-facts span,
+.marvic-redesign .lookup-payment span{
+  font-size:8px;
+  letter-spacing:.14em;
+}
+.marvic-redesign .lookup-facts strong{
+  font-size:13px;
+  font-weight:600;
+}
+.marvic-redesign .lookup-payment{
+  justify-content:flex-start;
+  align-items:center;
+  gap:24px;
+  padding:15px 0 0;
+}
+.marvic-redesign .lookup-payment strong{font-size:12px;font-weight:600}
+.marvic-redesign .lookup-contact{
+  margin:18px 0 0;
+  font-size:10px;
+}
+.marvic-redesign .lookup-matches{
+  margin-top:22px;
+  border-top:1px solid var(--line);
+  padding-top:18px;
+}
+.marvic-redesign .lookup-matches button{
+  display:flex;
+  width:100%;
+  justify-content:space-between;
+  gap:14px;
+  padding:14px 0;
+  border:0;
+  border-bottom:1px solid var(--line);
+  border-radius:0;
+  background:transparent;
+  color:var(--text);
+  text-align:left;
+}
+@media(max-width:760px){
+  .marvic-redesign .lookup-result{margin-top:22px;padding-top:20px}
+  .marvic-redesign .lookup-facts{grid-template-columns:1fr 1fr;gap:17px 12px;padding:16px 0}
+  .marvic-redesign .lookup-payment{align-items:flex-start;flex-direction:column;gap:6px}
+  .marvic-redesign .lookup-contact{line-height:1.7}
+}
