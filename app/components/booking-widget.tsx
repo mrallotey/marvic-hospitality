@@ -1,24 +1,38 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
-type Category={id:string;name:string;description:string|null;nightlyRate:string;availableRooms:number};
+type RoomCategory={id:string;name:string;description:string|null;nightlyRate:string;bedType:string|null};
+type Room={id:string;roomNumber:string;description:string|null;imageUrl:string|null;amenities:string[];category:RoomCategory};
 export function BookingWidget(){
+  const [rooms,setRooms]=useState<Room[]>([]);
+  const [availableIds,setAvailableIds]=useState<string[]|null>(null);
   const [checkIn,setCheckIn]=useState("");const [checkOut,setCheckOut]=useState("");const [guests,setGuests]=useState("2");
-  const [categories,setCategories]=useState<Category[]>([]);const [category,setCategory]=useState("");const [searched,setSearched]=useState(false);
+  const [selectedRoomId,setSelectedRoomId]=useState("");
   const [name,setName]=useState("");const [phone,setPhone]=useState("");const [email,setEmail]=useState("");const [reference,setReference]=useState("");
-  const [busy,setBusy]=useState(false);const [notice,setNotice]=useState("");const [bookingCode,setBookingCode]=useState("");
+  const [busy,setBusy]=useState(false);const [notice,setNotice]=useState("");const [bookingCode,setBookingCode]=useState("");const [confirmedRoom,setConfirmedRoom]=useState("");
+  useEffect(()=>{fetch("/api/rooms",{cache:"no-store"}).then(r=>r.json()).then(d=>setRooms(d.rooms||[])).catch(()=>setNotice("Room details could not be loaded. Please refresh or contact the guesthouse."));},[]);
+  const selectedRoom=rooms.find(r=>r.id===selectedRoomId);
   async function search(){
-    setNotice("");setBookingCode("");setSearched(true);setCategories([]);setCategory("");
+    setNotice("");setBookingCode("");setConfirmedRoom("");setSelectedRoomId("");setAvailableIds([]);
     if(!checkIn||!checkOut||new Date(checkOut)<=new Date(checkIn)){setNotice("Choose a valid arrival and departure date.");return;}
-    try{const res=await fetch(`/api/availability?checkIn=${checkIn}&checkOut=${checkOut}`,{cache:"no-store"});const data=await res.json();if(!res.ok)throw new Error(data.error||"Could not check availability.");setCategories(data.categories||[]);if(!data.categories?.length)setNotice("No bookable room categories are configured yet. Please contact the guesthouse to enquire.");}
-    catch(e){setNotice(e instanceof Error?e.message:"Availability could not be checked.");}
+    try{
+      const res=await fetch(`/api/availability?checkIn=${checkIn}&checkOut=${checkOut}`,{cache:"no-store"});
+      const data=await res.json();if(!res.ok)throw new Error(data.error||"Could not check availability.");
+      const available:Room[]=data.rooms||[];setAvailableIds(available.map(r=>r.id));
+      if(!available.length)setNotice("There are no rooms available for those dates. Please choose different dates or contact the guesthouse.");
+    }catch(e){setNotice(e instanceof Error?e.message:"Availability could not be checked.");}
   }
   async function reserve(){
-    if(!category||!name.trim()||!phone.trim()){setNotice("Enter your name and phone number, then choose a room category.");return;}
+    if(!selectedRoomId||!name.trim()||!phone.trim()){setNotice("Enter your full name and phone number to continue.");return;}
     setBusy(true);setNotice("");
-    try{const res=await fetch("/api/reservations",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({fullName:name,phone,email,roomCategoryId:category,checkIn,checkOut,guests:Number(guests),momoReference:reference})});const data=await res.json();if(!res.ok)throw new Error(data.error||"Reservation request failed.");setBookingCode(data.bookingCode);setNotice(data.message+" Your booking code is "+data.bookingCode+". Amount due: GHS "+data.totalAmount+".");}
-    catch(e){setNotice(e instanceof Error?e.message:"Reservation request failed.");}
+    try{
+      const res=await fetch("/api/reservations",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({fullName:name,phone,email,roomId:selectedRoomId,checkIn,checkOut,guests:Number(guests),momoReference:reference})});
+      const data=await res.json();if(!res.ok)throw new Error(data.error||"Reservation request failed.");
+      setBookingCode(data.bookingCode);setConfirmedRoom(data.roomNumber);
+      setNotice(data.message+" Booking reference: "+data.bookingCode+". Amount due: GHS "+data.totalAmount+".");
+      setSelectedRoomId("");
+    }catch(e){setNotice(e instanceof Error?e.message:"Reservation request failed.");}
     finally{setBusy(false);}
   }
   return <section className="booking-wrap" id="reserve">
@@ -29,14 +43,31 @@ export function BookingWidget(){
       <label>GUESTS<select value={guests} onChange={e=>setGuests(e.target.value)}><option value="1">1 guest</option><option value="2">2 guests</option><option value="3">3 guests</option><option value="4">4 guests</option></select></label>
       <button onClick={search}>Check availability <span>↗</span></button>
     </div>
-    {searched&&categories.length>0&&<div className="booking-details">
-      <p className="eyebrow">AVAILABLE ROOM CATEGORIES</p>
-      <div className="category-options">{categories.map(c=><button type="button" key={c.id} className={category===c.id?"category-option chosen":"category-option"} onClick={()=>setCategory(c.id)}><span>{c.name}</span><strong>GHS {c.nightlyRate}<small> / night</small></strong><small>{c.availableRooms} available</small></button>)}</div>
-      <div className="guest-fields"><label>FULL NAME<input value={name} onChange={e=>setName(e.target.value)} placeholder="Your full name"/></label><label>PHONE NUMBER<input value={phone} onChange={e=>setPhone(e.target.value)} placeholder="Mobile number" inputMode="tel"/></label><label>EMAIL (OPTIONAL)<input type="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="Email address"/></label><label>MOMO REFERENCE (IF PAID)<input value={reference} onChange={e=>setReference(e.target.value)} placeholder="Payment reference"/></label></div>
-      <button className="reserve-submit" disabled={busy} onClick={reserve}>{busy?"Submitting…":"Request reservation"} <span>↗</span></button>
-      <p className="booking-hint">A room is held temporarily while the guesthouse verifies payment. Your reservation is not confirmed until staff approve the payment.</p>
-    </div>}
+    <div className="booking-details room-catalogue">
+      <div className="room-catalogue-heading"><div><p className="eyebrow">THE MARVIC ROOMS</p><h3>Choose your room</h3></div><span>{rooms.length} rooms</span></div>
+      <div className="public-room-grid">
+        {rooms.map(room=>{
+          const available=availableIds?.includes(room.id)??false;
+          const unavailable=availableIds!==null&&!available;
+          return <article className={selectedRoomId===room.id?"public-room-card selected":"public-room-card"} key={room.id}>
+            {room.imageUrl?<img className="public-room-image" src={room.imageUrl} alt={`MARVIC Guesthouse room ${room.roomNumber}`} loading="lazy"/>:<div className="public-room-placeholder"><span>MARVIC</span><strong>ROOM {room.roomNumber}</strong><small>PHOTOGRAPH COMING SOON</small></div>}
+            <div className="public-room-info"><div className="public-room-top"><span>ROOM {room.roomNumber}</span>{availableIds===null?<small>Check dates</small>:available?<small className="room-available">Available</small>:<small className="room-unavailable">Unavailable</small>}</div>
+              <h4>{room.category.name}</h4><p>{room.description||room.category.description||"Room details and approved photographs will be added by the guesthouse."}</p>
+              {room.amenities?.length>0&&<div className="room-amenities">{room.amenities.map(a=><span key={a}>{a}</span>)}</div>}
+              <div className="public-room-bottom"><strong>GHS {room.category.nightlyRate}<small> / night</small></strong><button type="button" disabled={availableIds===null||unavailable} onClick={()=>{setSelectedRoomId(room.id);setNotice("");}}> {selectedRoomId===room.id?"Selected":"Select room"} <span>↗</span></button></div>
+            </div>
+          </article>;
+        })}
+        {!rooms.length&&<p className="booking-hint">Room listings are being prepared. Please contact MARVIC Guesthouse for assistance.</p>}
+      </div>
+      {selectedRoom&&<div className="selected-room-form">
+        <p className="eyebrow">YOUR SELECTED ROOM</p><h3>Room {selectedRoom.roomNumber} · GHS {selectedRoom.category.nightlyRate} per night</h3>
+        <div className="guest-fields"><label>FULL NAME<input value={name} onChange={e=>setName(e.target.value)} placeholder="Your full name" autoComplete="name"/></label><label>PHONE NUMBER<input value={phone} onChange={e=>setPhone(e.target.value)} placeholder="Mobile number" inputMode="tel" autoComplete="tel"/></label><label>EMAIL (OPTIONAL)<input type="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="Email address" autoComplete="email"/></label><label>MOMO REFERENCE (IF PAID)<input value={reference} onChange={e=>setReference(e.target.value)} placeholder="Payment reference"/></label></div>
+        <button className="reserve-submit" disabled={busy} onClick={reserve}>{busy?"Submitting…":"Continue with this room"} <span>↗</span></button>
+        <p className="booking-hint">Submitting creates a temporary 15-minute room hold. Your reservation is confirmed only after guesthouse staff verify payment.</p>
+      </div>}
+    </div>
     {notice&&<p className="booking-message" role="status">{notice}</p>}
-    {bookingCode&&<p className="booking-code">YOUR BOOKING REFERENCE <strong>{bookingCode}</strong></p>}
+    {bookingCode&&<p className="booking-code">ROOM {confirmedRoom} · BOOKING REFERENCE <strong>{bookingCode}</strong></p>}
   </section>;
 }
