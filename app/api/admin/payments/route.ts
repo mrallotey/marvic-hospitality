@@ -25,6 +25,8 @@ export async function POST(req:NextRequest){
    const newPaid=alreadyPaid.plus(parsed.data.amount);const fullyPaid=newPaid.greaterThanOrEqualTo(booking.totalAmount);
    if(fullyPaid)await tx.booking.update({where:{id:booking.id},data:{status:"CONFIRMED",holdExpiresAt:null}});
    await tx.auditEvent.create({data:{userId:session.sub,action:"CASH_PAYMENT_RECEIVED",entityType:"BOOKING",entityId:booking.id,details:{amount:parsed.data.amount,fullyPaid}}});
+   const recipients=await tx.user.findMany({where:{active:true,id:{not:session.sub}},select:{id:true}});
+   if(recipients.length)await tx.notification.createMany({data:recipients.map(user=>({recipientId:user.id,title:"Cash payment received",message:booking.bookingCode+" · GHS "+parsed.data.amount.toFixed(2)+" received"+(fullyPaid?" · Paid in full":" · Balance GHS "+booking.totalAmount.minus(newPaid).toString())}))});
    return {ok:true,paidAmount:newPaid.toString(),balanceDue:booking.totalAmount.minus(newPaid).toString(),fullyPaid};
   });
   return NextResponse.json(result);
