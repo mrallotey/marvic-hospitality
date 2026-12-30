@@ -13,11 +13,6 @@ async function main() {
       category = await prisma.roomCategory.create({
         data: { name: plan.name, nightlyRate: plan.rate, description: null, bedType: null, active: true }
       });
-    } else {
-      category = await prisma.roomCategory.update({
-        where: { id: category.id },
-        data: { nightlyRate: plan.rate, active: true }
-      });
     }
 
     for (let number = plan.first; number <= plan.last; number += 1) {
@@ -29,8 +24,8 @@ async function main() {
         });
       } else {
         const bookingCount = await prisma.booking.count({ where: { roomId: existing.id } });
-        if (bookingCount === 0) {
-          await prisma.room.update({ where: { id: existing.id }, data: { categoryId: category.id, nightlyRate: plan.rate } });
+        if (bookingCount === 0 && (existing.categoryId !== category.id || existing.nightlyRate === null)) {
+          await prisma.room.update({ where: { id: existing.id }, data: { categoryId: category.id, ...(existing.nightlyRate === null ? { nightlyRate: plan.rate } : {}) } });
         }
       }
     }
