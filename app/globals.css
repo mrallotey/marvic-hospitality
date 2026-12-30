@@ -867,11 +867,37 @@ body:has(.marvic-redesign)::-webkit-scrollbar{
 .marvic-receipt-actions>p{font-size:8px;color:var(--muted);margin:10px 0 0}
 @media(max-width:480px){.marvic-confirmed-receipt{padding:22px 10px 28px}.marvic-receipt-experience{max-width:340px}.marvic-receipt-content{padding-left:17px;padding-right:17px}}
 @media print{
-  @page{size:80mm auto;margin:5mm}
+  /* One continuous, single-page receipt for an 80mm thermal printer. */
+  @page{size:80mm 190mm;margin:3mm}
+  html,body{width:74mm!important;height:184mm!important;margin:0!important;padding:0!important;overflow:hidden!important}
   body *{visibility:hidden!important}
   .marvic-receipt-paper,.marvic-receipt-paper *{visibility:visible!important}
-  .marvic-receipt-paper{position:absolute!important;left:0!important;top:0!important;width:100%!important;margin:0!important;box-shadow:none!important;clip-path:none!important;overflow:visible!important}
-  .marvic-receipt-content{padding:5mm 3mm!important;font-size:9pt!important}
+  .marvic-receipt-paper{
+    position:absolute!important;left:0!important;top:0!important;width:74mm!important;
+    height:184mm!important;max-height:184mm!important;margin:0!important;
+    box-shadow:none!important;clip-path:none!important;overflow:hidden!important;
+    break-inside:avoid!important;page-break-inside:avoid!important;
+  }
+  .marvic-receipt-content{
+    box-sizing:border-box!important;width:100%!important;height:100%!important;
+    padding:2mm 1.5mm!important;font-size:7pt!important;line-height:1.2!important;
+  }
+  .marvic-receipt-monogram{width:7mm!important;height:7mm!important;font-size:16px!important}
+  .marvic-receipt-brand>strong{margin-top:3px!important;font-size:11px!important}
+  .marvic-receipt-brand>small{margin-top:2px!important;font-size:6pt!important}
+  .marvic-receipt-brand>b{margin-top:5px!important;font-size:5.5pt!important}
+  .marvic-receipt-rule{margin:5px 0!important}
+  .marvic-receipt-section-label{margin:5px 0 3px!important;font-size:6pt!important}
+  .marvic-receipt-row{gap:5px!important;margin:2px 0!important}
+  .marvic-receipt-row>span{font-size:5.5pt!important}
+  .marvic-receipt-row>strong{font-size:6.5pt!important}
+  .marvic-receipt-total{padding:5px 0 3px!important;margin-top:4px!important}
+  .marvic-receipt-total strong{font-size:11pt!important}
+  .marvic-receipt-paid{padding:4px!important;margin:3px 0 5px!important;font-size:6pt!important}
+  .marvic-receipt-reference{padding-top:4px!important}
+  .marvic-receipt-barcode{height:18px!important;margin:6px 0 4px!important}
+  .marvic-receipt-thanks{font-size:9pt!important;line-height:1.25!important;margin:5px 0 3px!important}
+  .marvic-receipt-footnote{font-size:5.5pt!important}
   .marvic-printer-shell,.marvic-receipt-actions,.marvic-confirmed-receipt-heading{display:none!important}
 }
 
