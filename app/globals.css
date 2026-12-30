@@ -721,32 +721,32 @@ html.marvic-motion-ready .marvic-redesign .marvic-motion-reveal.is-visible{
 }
 
 
-/* Match the MARVIC header to the deep maroon contact section. */
+/* Restore the clean white MARVIC public header. */
 .marvic-redesign .site-header{
-  background:var(--marvic-maroon);
-  color:#fafafa;
-  border-bottom:0;
+  background:#fff;
+  color:#25211f;
+  border-bottom:1px solid rgba(35,29,26,.10);
   width:calc(100% + 11.6vw);
   margin-left:-5.8vw;
   padding:0 5.8vw;
 }
-.marvic-redesign .site-header .brand strong,
-.marvic-redesign .site-header .brand small{color:#fafafa}
+.marvic-redesign .site-header .brand strong{color:#25211f}
+.marvic-redesign .site-header .brand small{color:#756d67}
 .marvic-redesign .site-header .brand-mark{
-  border-color:#d9bd91;
-  color:#d9bd91;
-}
-.marvic-redesign .site-header .main-nav{color:rgba(250,250,250,.78)}
-.marvic-redesign .site-header .main-nav a:hover{color:#d9bd91}
-.marvic-redesign .header-actions > .theme-switch{
-  background:var(--marvic-maroon);
-  border-color:rgba(255,255,255,.28);
-  box-shadow:0 5px 22px rgba(0,0,0,.2);
-}
-.marvic-redesign .header-actions > .theme-switch button{color:rgba(255,255,255,.78)}
-.marvic-redesign .header-actions > .theme-switch button.selected{
-  background:#fafafa;
+  border-color:var(--marvic-maroon);
   color:var(--marvic-maroon);
+}
+.marvic-redesign .site-header .main-nav{color:#514943}
+.marvic-redesign .site-header .main-nav a:hover{color:var(--marvic-maroon)}
+.marvic-redesign .header-actions > .theme-switch{
+  background:#fff;
+  border-color:rgba(35,29,26,.14);
+  box-shadow:0 5px 22px rgba(0,0,0,.10);
+}
+.marvic-redesign .header-actions > .theme-switch button{color:#514943}
+.marvic-redesign .header-actions > .theme-switch button.selected{
+  background:var(--marvic-maroon);
+  color:#fff;
 }
 @media(max-width:760px){
   .marvic-redesign .site-header{
@@ -754,9 +754,7 @@ html.marvic-motion-ready .marvic-redesign .marvic-motion-reveal.is-visible{
     margin-left:-20px;
     padding:0 20px;
   }
-  .marvic-redesign .header-actions > .theme-switch{
-    background:var(--marvic-maroon);
-  }
+  .marvic-redesign .header-actions > .theme-switch{background:#fff}
 }
 @media(max-width:390px){
   .marvic-redesign .site-header{
@@ -765,8 +763,6 @@ html.marvic-motion-ready .marvic-redesign .marvic-motion-reveal.is-visible{
     padding:0 13px;
   }
 }
-
-
 /* Remove the thin scroll-progress strip above the public header. */
 .marvic-redesign .scroll-progress{display:none!important}
 
