@@ -76,6 +76,9 @@ model Room {
   categoryId     String
   category       RoomCategory @relation(fields: [categoryId], references: [id])
   status         RoomStatus @default(AVAILABLE)
+  description    String?
+  imageUrl       String?
+  amenities      String[] @default([])
   notes          String?
   bookings       Booking[]
   housekeepingTasks HousekeepingTask[]
