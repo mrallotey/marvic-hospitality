@@ -144,6 +144,7 @@ model BarProduct {
   updatedAt   DateTime @updatedAt
   sales       BarSaleItem[]
   movements   StockMovement[]
+  orderItems  BarOrderItem[]
 }
 
 model AuditEvent {
@@ -259,4 +260,36 @@ model Notification {
   readAt      DateTime?
   createdAt   DateTime @default(now())
   @@index([recipientId, readAt])
+}
+
+model BarOrder {
+  id            String   @id @default(cuid())
+  orderNumber   String   @unique
+  guestName     String
+  guestPhone    String
+  bookingId     String?
+  roomNumber    String?
+  fulfilment    String
+  instructions  String?
+  status        String   @default("NEW")
+  paymentMethod String   @default("PAY_AT_BAR")
+  paymentStatus String   @default("UNPAID")
+  subtotal      Decimal  @db.Decimal(10, 2)
+  total         Decimal  @db.Decimal(10, 2)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  items         BarOrderItem[]
+  @@index([status, createdAt])
+  @@index([bookingId])
+}
+
+model BarOrderItem {
+  id        String     @id @default(cuid())
+  orderId   String
+  order     BarOrder   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId String
+  product   BarProduct @relation(fields: [productId], references: [id])
+  quantity  Decimal    @db.Decimal(12, 3)
+  unitPrice Decimal    @db.Decimal(10, 2)
+  lineTotal Decimal    @db.Decimal(10, 2)
 }
