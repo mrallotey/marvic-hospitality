@@ -1000,3 +1000,46 @@ body:has(.marvic-redesign)::-webkit-scrollbar{
   .marvic-redesign .lookup-payment{align-items:flex-start;flex-direction:column;gap:6px}
   .marvic-redesign .lookup-contact{line-height:1.7}
 }
+
+
+/* Online bar ordering */
+.marvic-online-bar{padding:clamp(58px,8vw,112px) clamp(22px,7vw,110px);background:var(--surface-alt,#f0eee9);color:var(--text);border-top:1px solid var(--line)}
+.marvic-online-bar-head{max-width:760px;margin:0 auto 34px;text-align:center}
+.marvic-online-bar-head h2{font-family:'Playfair Display',serif;font-size:clamp(34px,5vw,58px);font-weight:500;line-height:1.08;margin:12px 0}
+.marvic-online-bar-head h2 em{color:var(--marvic-maroon);font-weight:400}
+.marvic-online-bar-head>p:last-child{max-width:560px;margin:0 auto;color:var(--muted);font-size:13px;line-height:1.8}
+.marvic-online-bar form{max-width:980px;margin:auto}
+.marvic-bar-menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;border-top:1px solid var(--line)}
+.marvic-bar-menu article{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 14px;padding:19px 0;border-bottom:1px solid var(--line)}
+.marvic-bar-menu article>div:first-child{display:grid;gap:5px}
+.marvic-bar-menu article strong{font-size:14px;font-weight:600}
+.marvic-bar-menu article small{font-size:10px;color:var(--muted)}
+.marvic-bar-menu article>b{font-size:13px}
+.marvic-bar-qty{grid-column:1/-1;display:flex;align-items:center;gap:12px}
+.marvic-bar-qty button{width:30px;height:30px;border:1px solid var(--line);background:transparent;color:var(--text);border-radius:50%;cursor:pointer}
+.marvic-bar-qty button:disabled{opacity:.35;cursor:not-allowed}
+.marvic-bar-qty span{min-width:14px;text-align:center;font-size:12px}
+.marvic-bar-order-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:34px}
+.marvic-bar-order-details label{display:grid;gap:8px;font-size:9px;letter-spacing:.1em;text-transform:uppercase}
+.marvic-bar-order-details label.wide{grid-column:1/-1}
+.marvic-bar-order-details input,.marvic-bar-order-details select{width:100%;min-height:46px;padding:0 13px;border:1px solid var(--line);border-radius:0;background:var(--field-bg,transparent);color:var(--text);font:inherit;font-size:13px;letter-spacing:0;text-transform:none}
+.marvic-bar-order-submit{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-top:24px;margin-top:26px;border-top:1px solid var(--line)}
+.marvic-bar-order-submit>strong{font-size:17px}
+.marvic-bar-order-submit button{border:0;cursor:pointer}
+.marvic-bar-order-submit button:disabled{opacity:.55;cursor:wait}
+.marvic-bar-message{padding:14px 0;font-size:13px;line-height:1.6}
+.bar-orders-list{display:grid;gap:16px}
+.bar-order-card{padding:22px}
+.bar-order-top,.bar-order-bottom{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.bar-order-top h3{margin:7px 0 3px}
+.bar-order-top p,.bar-order-bottom small{display:block;margin:0;color:var(--muted);font-size:12px}
+.bar-order-status{font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+.bar-order-items{margin:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.bar-order-items>div{display:flex;justify-content:space-between;padding:9px 0;font-size:12px}
+.bar-order-bottom{align-items:center}
+.bar-order-bottom>div:first-child{display:grid;gap:5px}
+.bar-order-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
+.bar-order-actions button{padding:9px 13px;border:1px solid var(--line);background:var(--text);color:var(--background);font-size:10px;cursor:pointer}
+.bar-order-actions button.secondary-action{background:transparent;color:var(--text)}
+.bar-order-actions button:disabled{opacity:.5}
+@media(max-width:700px){.marvic-bar-menu{grid-template-columns:1fr}.marvic-bar-order-details{grid-template-columns:1fr}.marvic-bar-order-details label.wide{grid-column:auto}.marvic-bar-order-submit,.bar-order-top,.bar-order-bottom{align-items:flex-start;flex-direction:column}.bar-order-actions{justify-content:flex-start}.bar-order-card{padding:16px}}
