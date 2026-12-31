@@ -6,6 +6,7 @@ const items=[
  {label:"Guests",href:"/admin/guests",key:"guests"},
  {label:"Payments",href:"/admin/payments",key:"payments"},
  {label:"Bar point of sale",href:"/admin/bar",key:"bar"},
+ {label:"Online bar orders",href:"/admin/bar/orders",key:"bar-orders"},
  {label:"Expenses",href:"/admin/expenses",key:"expenses"},
  {label:"Staff & access",href:"/admin/staff",key:"staff"},
  {label:"Reports",href:"/admin/reports",key:"reports"},
