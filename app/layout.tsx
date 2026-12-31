@@ -9,5 +9,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en" suppressHydrationWarning><body>{children}</body></html>;
+  return <html lang="en" suppressHydrationWarning><head><script dangerouslySetInnerHTML={{__html:`(function(){try{var m=document.cookie.match(/(?:^|; )marvic-theme=(day|night)(?:;|$)/);var t=m?m[1]:localStorage.getItem("marvic-theme");document.documentElement.dataset.theme=t==="night"?"night":"day";}catch(e){document.documentElement.dataset.theme="day";}})();`}} /></head><body>{children}</body></html>;
 }
