@@ -11,7 +11,7 @@ const schema=z.object({
  items:z.array(z.object({productId:z.string().min(1),quantity:z.number().positive().max(20)})).min(1).max(20)
 });
 function phoneKey(v:string){let n=v.replace(/\\D/g,"");if(n.startsWith("233"))n=n.slice(3);if(n.startsWith("0"))n=n.slice(1);return n;}
-export async function GET(){const products=await prisma.barProduct.findMany({where:{active:true,stockQty:{gt:0}},orderBy:{name:"asc"},select:{id:true,name:true,unit:true,sellingPrice:true,stockQty:true}});return NextResponse.json({products:products.map(p=>({...p,sellingPrice:p.sellingPrice.toString(),stockQty:p.stockQty.toString()}))});}
+export async function GET(){const products=await prisma.barProduct.findMany({where:{active:true,category:{in:["DRINK","PACKAGED"]},stockQty:{gt:0}},orderBy:{name:"asc"},select:{id:true,name:true,unit:true,sellingPrice:true,stockQty:true}});return NextResponse.json({products:products.map(p=>({...p,sellingPrice:p.sellingPrice.toString(),stockQty:p.stockQty.toString()}))});}
 export async function POST(req:NextRequest){
  const p=schema.safeParse(await req.json().catch(()=>null));if(!p.success)return NextResponse.json({error:"Please check your order details."},{status:400});
  try{
