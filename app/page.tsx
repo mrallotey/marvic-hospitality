@@ -5,6 +5,7 @@ import { ThemeToggle } from "./components/theme-toggle";
 import { BookingWidget } from "./components/booking-widget";
 import { GuestAssistant } from "./components/guest-assistant";
 import { BookingLookup } from "./components/booking-lookup";
+import { BarOrderWidget } from "./components/bar-order-widget";
 
 const welcomeCopy = "A welcoming place to pause, settle in and feel at home. Discover considered comfort at MARVIC Guesthouse.";
 
@@ -85,7 +86,7 @@ export default function Home() {
     <div className="scroll-progress" aria-hidden="true"/>
     <header className="site-header">
       <a className="brand" href="/" aria-label="MARVIC Guesthouse home"><span className="brand-mark">M</span><span><strong>MARVIC</strong><small>GUESTHOUSE · GHANA</small></span></a>
-      <nav className="main-nav"><a href="#stay">The stay</a><a href="#rooms">Rooms & rates</a><a href="#location">Contact</a></nav>
+      <nav className="main-nav"><a href="#stay">The stay</a><a href="#rooms">Rooms & rates</a><a href="#bar-order">Bar menu</a><a href="#location">Contact</a></nav>
       <div className="header-actions"><ThemeToggle/><a className="nav-book" href="#reserve">Book your stay <span>↗</span></a></div>
     </header>
 
@@ -129,6 +130,8 @@ export default function Home() {
       <div className="experience-image marvic-motion-reveal"><span>THE MARVIC EXPERIENCE</span></div>
       <div className="experience-copy marvic-motion-reveal"><p className="eyebrow">THOUGHTFUL COMFORT</p><h2>Settle in.<br/><em>Slow down.</em></h2><p>A comfortable base, a warm welcome and the essentials for an easier stay. We look forward to welcoming you.</p><a className="under-link" href="#reserve">Make a reservation enquiry <span>↗</span></a></div>
     </section>
+
+    <BarOrderWidget/>
 
     <section className="marvic-contact" id="location">
       <div className="contact-lead marvic-motion-reveal"><p className="eyebrow">COME FIND US</p><h2>Your next stop<br/>is <em>MARVIC.</em></h2><p>Find us at Hotel Junction, Gbetsile, Samko, Greater Accra. Call, email or message us on WhatsApp for room enquiries and directions.</p><a className="primary-link" href="https://www.google.com/maps/search/?api=1&query=MARVIC+Guesthouse+Gbetsile+Ghana" target="_blank" rel="noreferrer">Get directions <span>↗</span></a></div>
