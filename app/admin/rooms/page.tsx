@@ -1,7 +1,7 @@
 "use client";
 import {AdminSidebar} from "../../components/admin-sidebar";
 import {useEffect,useState} from "react";
-import {ThemeToggle} from "../../components/theme-toggle";
+import {AdminTools} from "../../components/admin-tools";
 type Category={id:string;name:string;nightlyRate:string;bedType?:string|null;description?:string|null};
 type Room={id:string;roomNumber:string;status:string;nightlyRate?:string|null;description?:string|null;imageUrl?:string|null;amenities?:string[];category:Category};
 export default function RoomsPage(){
@@ -11,7 +11,7 @@ export default function RoomsPage(){
  async function patch(body:object){const r=await fetch("/api/admin/rooms",{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});const d=await r.json();setMessage(r.ok?"Room setup updated.":d.error||"Could not update.");if(r.ok)load();}
  async function save(body:object){setMessage("");const r=await fetch("/api/admin/rooms",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});const d=await r.json();if(!r.ok){setMessage(d.error||"Could not save.");return;}setMessage("Saved successfully.");await load();}
  return <main className="admin-shell"><AdminSidebar active="rooms"/><section className="admin-main">
-  <header className="admin-topbar"><div><span className="eyebrow">PROPERTY CONFIGURATION</span><h1>Rooms & rates</h1></div><ThemeToggle/></header>
+  <header className="admin-topbar"><div><span className="eyebrow">PROPERTY CONFIGURATION</span><h1>Rooms & rates</h1></div><AdminTools/></header>
   <p className="module-intro">All ten room records are created. Edit each room's public description, photograph URL, amenities and rate category here. Changes appear on the guest booking page.</p>
   <section className="admin-panel module-panel"><div className="panel-heading"><div><span className="eyebrow">PROPERTY INVENTORY</span><h3>{rooms.length} of 10 rooms configured</h3></div><span className="status-pill verified">10 ROOM PLAN</span></div>
    <div className="room-admin-grid">{rooms.map(r=><article className="room-admin-item room-editor" key={r.id}>
