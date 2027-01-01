@@ -27,11 +27,11 @@ export default function GuestsPage(){
  return <main className="admin-shell"><AdminSidebar active="guests"/><section className="admin-main">
   <header className="admin-topbar"><div><span className="eyebrow">GUEST RELATIONSHIPS</span><h1>Guest records</h1></div><AdminTools/></header>
   <p className="module-intro">A single guest profile for every stay — contact details, reservation history and front-desk context. Guest records are created and updated through online and walk-in bookings.</p>
-  <section className="kpi-grid">
-   <article className="kpi-card"><span>GUEST PROFILES</span><strong>{rows.length}</strong><small>Recorded guest contacts</small></article>
-   <article className="kpi-card"><span>RETURNING GUESTS</span><strong>{returning}</strong><small>More than one reservation</small></article>
-   <article className="kpi-card"><span>RESERVATIONS</span><strong>{totalBookings}</strong><small>Across recorded profiles</small></article>
-   <article className="kpi-card"><span>EMAIL ON FILE</span><strong>{withEmail}</strong><small>Contact address provided</small></article>
+  <section className="guest-stat-strip">
+   <article className="guest-stat"><span>GUEST PROFILES</span><strong>{rows.length}</strong><small>Recorded guest contacts</small></article>
+   <article className="guest-stat"><span>RETURNING GUESTS</span><strong>{returning}</strong><small>More than one reservation</small></article>
+   <article className="guest-stat"><span>RESERVATIONS</span><strong>{totalBookings}</strong><small>Across recorded profiles</small></article>
+   <article className="guest-stat"><span>EMAIL ON FILE</span><strong>{withEmail}</strong><small>Contact address provided</small></article>
   </section>
   {error&&<p className="module-message">{error}</p>}
   <section className="admin-panel module-panel">
