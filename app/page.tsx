@@ -98,7 +98,7 @@ export default function Home() {
         <div className="hero-links"><a className="primary-link" href="#reserve">Find your room <span>↗</span></a><a className="text-link" href="#stay">Discover MARVIC <span>↓</span></a></div>
         <div className="hero-note"><span className="note-line"/><span>A WARMER WAY TO STAY</span></div>
       </div>
-      <div className="hero-visual" role="img" aria-label="A calm, welcoming guesthouse room">
+      <div className="hero-visual" role="img" aria-label="MARVIC Guesthouse bedroom">
         <div className="visual-shade"/><div className="visual-caption"><span>MARVIC GUESTHOUSE · GHANA</span><strong>Arrive. Unwind. Feel at home.</strong></div>
         <div className="visual-stamp">YOUR PLACE<br/>TO PAUSE</div>
       </div>
@@ -127,8 +127,11 @@ export default function Home() {
     </section>
 
     <section className="marvic-experience" aria-label="The MARVIC experience">
-      <div className="experience-image marvic-motion-reveal"><span>THE MARVIC EXPERIENCE</span></div>
-      <div className="experience-copy marvic-motion-reveal"><p className="eyebrow">THOUGHTFUL COMFORT</p><h2>Settle in.<br/><em>Slow down.</em></h2><p>A comfortable base, a warm welcome and the essentials for an easier stay. We look forward to welcoming you.</p><a className="under-link" href="#reserve">Make a reservation enquiry <span>↗</span></a></div>
+      <div className="experience-gallery marvic-motion-reveal">
+        <figure className="experience-bedroom"><img src="https://raw.githubusercontent.com/mrallotey/marvic-hospitality/main/room.png" alt="Bedroom at MARVIC Guesthouse" loading="lazy"/><figcaption>YOUR ROOM · MARVIC GUESTHOUSE</figcaption></figure>
+        <figure className="experience-bathroom"><img src="https://raw.githubusercontent.com/mrallotey/marvic-hospitality/main/marvic%20bathrom.png" alt="Bathroom at MARVIC Guesthouse" loading="lazy"/><figcaption>THE DETAILS · PRIVATE BATHROOM</figcaption></figure>
+      </div>
+      <div className="experience-copy marvic-motion-reveal"><p className="eyebrow">THOUGHTFUL COMFORT</p><h2>Settle in.<br/><em>Slow down.</em></h2><p>A closer look at the spaces waiting for you at MARVIC — a comfortable bedroom and a private bathroom, presented just as they are.</p><a className="under-link" href="#reserve">Make a reservation enquiry <span>↗</span></a></div>
     </section>
 
     <BarOrderWidget/>
