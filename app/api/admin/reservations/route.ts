@@ -21,7 +21,7 @@ export async function POST(req:NextRequest){
  try{
   const booking=await prisma.$transaction(async tx=>{
    const room=await tx.room.findUnique({where:{id:input.roomId},include:{category:true,bookings:{where:{checkIn:{lt:checkOut},checkOut:{gt:checkIn},OR:[{status:{in:["CONFIRMED","CHECKED_IN"]}},{status:"PENDING_PAYMENT",OR:[{holdExpiresAt:null},{holdExpiresAt:{gt:now}}]}]},select:{id:true}}}});
-   if(!room||!room.category.active||["MAINTENANCE","OUT_OF_SERVICE"].includes(room.status))throw new Error("ROOM_UNAVAILABLE");
+   if(!room||!room.category.active||["MAINTENANCE","OUT_OF_SERVICE","CLEANING"].includes(room.status))throw new Error("ROOM_UNAVAILABLE");
    if(room.bookings.length)throw new Error("ROOM_ALREADY_BOOKED");
    const nights=Math.ceil((checkOut.getTime()-checkIn.getTime())/86400000);const nightlyRate=room.nightlyRate??room.category.nightlyRate;const total=nightlyRate.mul(nights);
    if(input.cashReceived>total.toNumber())throw new Error("OVERPAYMENT");
