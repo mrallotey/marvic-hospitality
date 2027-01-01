@@ -6,22 +6,23 @@ type RoomCategory={id:string;name:string;description:string|null;nightlyRate:str
 type Room={id:string;roomNumber:string;description:string|null;imageUrl:string|null;amenities:string[];nightlyRate:string;status:string;availabilityState:string;nextAvailableDate:string|null;category:RoomCategory};
 export function BookingWidget(){
   const [rooms,setRooms]=useState<Room[]>([]);
-  const [availableIds,setAvailableIds]=useState<string[]|null>(null);
+  const [availableIds,setAvailableIds]=useState<string[]|null>(null);const [availabilitySearched,setAvailabilitySearched]=useState(false);
   const [checkIn,setCheckIn]=useState("");const [checkOut,setCheckOut]=useState("");const [guests,setGuests]=useState("2");
   const [selectedRoomId,setSelectedRoomId]=useState("");
   const [name,setName]=useState("");const [phone,setPhone]=useState("");const [email,setEmail]=useState("");const [reference,setReference]=useState("");const [paymentMethod,setPaymentMethod]=useState("MOBILE_MONEY");
   const [busy,setBusy]=useState(false);const [notice,setNotice]=useState("");const [bookingCode,setBookingCode]=useState("");const [confirmedRoom,setConfirmedRoom]=useState("");
   useEffect(()=>{let active=true;const loadRooms=()=>fetch("/api/rooms",{cache:"no-store"}).then(r=>r.json()).then(d=>{if(active)setRooms(d.rooms||[]);}).catch(()=>{if(active)setNotice("Room details could not be loaded. Please refresh or contact the guesthouse.");});loadRooms();const timer=window.setInterval(loadRooms,10000);const onFocus=()=>{if(document.visibilityState==="visible")loadRooms();};document.addEventListener("visibilitychange",onFocus);return()=>{active=false;window.clearInterval(timer);document.removeEventListener("visibilitychange",onFocus);};},[]);
+  useEffect(()=>{if(!availabilitySearched||!checkIn||!checkOut)return;let active=true;const refresh=()=>fetch(`/api/availability?checkIn=${checkIn}&checkOut=${checkOut}`,{cache:"no-store"}).then(r=>r.json()).then(d=>{if(active&&Array.isArray(d.rooms))setAvailableIds(d.rooms.map((r:Room)=>r.id));}).catch(()=>{});const timer=window.setInterval(refresh,10000);const onFocus=()=>{if(document.visibilityState==="visible")refresh();};document.addEventListener("visibilitychange",onFocus);return()=>{active=false;window.clearInterval(timer);document.removeEventListener("visibilitychange",onFocus);};},[checkIn,checkOut,availabilitySearched]);
   const selectedRoom=rooms.find(r=>r.id===selectedRoomId);
   const stayNights=checkIn&&checkOut?Math.max(0,Math.ceil((new Date(checkOut).getTime()-new Date(checkIn).getTime())/86400000)):0;
   const estimatedTotal=selectedRoom?Number(selectedRoom.nightlyRate)*stayNights:0;
   async function search(){
-    setNotice("");setBookingCode("");setConfirmedRoom("");setSelectedRoomId("");setAvailableIds(null);
+    setNotice("");setBookingCode("");setConfirmedRoom("");setSelectedRoomId("");setAvailableIds(null);setAvailabilitySearched(false);
     if(!checkIn||!checkOut||new Date(checkOut)<=new Date(checkIn)){setNotice("Choose a valid arrival and departure date.");return;}
     try{
       const res=await fetch(`/api/availability?checkIn=${checkIn}&checkOut=${checkOut}`,{cache:"no-store"});
       const data=await res.json();if(!res.ok)throw new Error(data.error||"Could not check availability.");
-      const available:Room[]=data.rooms||[];setAvailableIds(available.map(r=>r.id));
+      const available:Room[]=data.rooms||[];setAvailableIds(available.map(r=>r.id));setAvailabilitySearched(true);
       if(!available.length)setNotice("There are no rooms available for those dates. Please choose different dates or contact the guesthouse.");
     }catch(e){setNotice(e instanceof Error?e.message:"Availability could not be checked.");}
   }
