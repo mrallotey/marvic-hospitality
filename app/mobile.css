@@ -1,0 +1,67 @@
+/* MARVIC mobile workspace compatibility — additive overrides */
+html,body{max-width:100%;overflow-x:hidden}
+img,video,canvas,svg{max-width:100%}
+input,select,textarea,button{max-width:100%}
+@media(max-width:760px){
+  .admin-shell{display:block!important;min-height:100svh}
+  .admin-sidebar{
+    position:sticky;top:0;z-index:50;width:100%;min-height:0;height:auto;
+    padding:12px 14px 10px!important;display:flex;flex-direction:row;align-items:center;
+    gap:10px;overflow-x:auto;overscroll-behavior-x:contain;
+    border-bottom:1px solid rgba(255,255,255,.12);scrollbar-width:none;
+  }
+  .admin-sidebar::-webkit-scrollbar{display:none}
+  .admin-brand{flex:0 0 auto;margin:0 8px 0 0!important;gap:8px}
+  .admin-brand .brand-mark{width:32px;height:32px;font-size:20px}
+  .admin-brand strong{font-size:11px}
+  .admin-brand small{font-size:7px}
+  .admin-sidebar .side-label,.admin-sidebar .sidebar-bottom{display:none!important}
+  .admin-sidebar .side-link{
+    flex:0 0 auto;padding:10px 11px!important;border-left:0!important;
+    border-bottom:2px solid transparent;font-size:10px;white-space:nowrap;
+    background:transparent!important;
+  }
+  .admin-sidebar .side-link.active{border-bottom-color:var(--accent)!important;color:#fff}
+  .admin-main{padding:22px 16px 36px!important;width:100%;min-width:0}
+  .admin-topbar{align-items:flex-start;gap:14px;flex-wrap:wrap;padding-bottom:18px}
+  .admin-topbar>div{min-width:0;flex:1 1 190px}
+  .admin-topbar h1{font-size:clamp(24px,6vw,32px);overflow-wrap:anywhere}
+  .admin-tools{margin-left:auto;max-width:100%;flex-wrap:wrap;gap:8px}
+  .admin-welcome{align-items:flex-start;flex-direction:column;gap:24px;padding:32px 0 26px}
+  .admin-welcome h2{font-size:clamp(39px,11vw,54px);margin:13px 0}
+  .welcome-meta{width:100%;min-width:0;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 14px}
+  .welcome-meta span{margin-top:8px}
+  .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px}
+  .stat-tile{padding:16px 13px;min-width:0}
+  .stat-tile span{font-size:7px;line-height:1.5;letter-spacing:.1em}
+  .stat-tile strong{font-size:clamp(23px,7vw,32px);overflow-wrap:anywhere;margin:12px 0 6px}
+  .stat-tile small{font-size:8px;line-height:1.5}
+  .admin-columns{grid-template-columns:minmax(0,1fr)!important;gap:12px}
+  .admin-panel{padding:17px 14px!important;min-width:0}
+  .panel-heading{align-items:flex-start;gap:10px;flex-wrap:wrap}
+  .panel-heading h3{font-size:21px}
+  .panel-heading>a{white-space:nowrap}
+  .admin-panel[style*="margin-top"]{margin-top:14px!important}
+  .setup-progress{max-width:100%}
+  .admin-disclaimer{text-align:left}
+  .room-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .admin-panel table,.admin-main table{display:block;max-width:100%;overflow-x:auto;white-space:nowrap}
+  .admin-main [role="table"]{max-width:100%;overflow-x:auto}
+  .admin-main form{max-width:100%}
+  .admin-main input,.admin-main select,.admin-main textarea{min-width:0;max-width:100%}
+  .admin-main button{min-height:42px}
+  .admin-main .module-forms{grid-template-columns:minmax(0,1fr)!important;gap:22px!important}
+  .guest-stat-strip{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .admin-main .bar-order-card,.admin-main .reservation-card{min-width:0}
+  .admin-main .bar-order-top,.admin-main .bar-order-bottom{align-items:flex-start;flex-direction:column}
+  .admin-main .bar-order-actions{justify-content:flex-start}
+}
+@media(max-width:420px){
+  .admin-main{padding-left:12px!important;padding-right:12px!important}
+  .stats-grid{grid-template-columns:1fr 1fr!important}
+  .admin-sidebar{gap:6px;padding-left:10px!important;padding-right:10px!important}
+  .admin-brand{margin-right:3px!important}
+  .admin-brand small{display:none}
+  .admin-tools{width:100%;justify-content:flex-end}
+  .welcome-meta{grid-template-columns:1fr 1fr}
+}
