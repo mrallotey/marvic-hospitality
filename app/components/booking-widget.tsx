@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 
+const MARVIC_ROOM_PHOTO="https://raw.githubusercontent.com/mrallotey/marvic-hospitality/main/room.png";
 type RoomCategory={id:string;name:string;description:string|null;nightlyRate:string;bedType:string|null};
 type Room={id:string;roomNumber:string;description:string|null;imageUrl:string|null;amenities:string[];nightlyRate:string;status:string;availabilityState:string;nextAvailableDate:string|null;category:RoomCategory};
 export function BookingWidget(){
@@ -55,7 +56,7 @@ export function BookingWidget(){
           const unavailable=availableIds!==null?!available:room.availabilityState!=="AVAILABLE";
           const stateLabel=room.availabilityState==="BOOKED"||room.availabilityState==="OCCUPIED"?"Booked":room.availabilityState==="HOUSEKEEPING"?"Housekeeping":room.availabilityState==="OUT_OF_SERVICE"?"Unavailable":"Available";
           return <article className={selectedRoomId===room.id?"public-room-card selected":"public-room-card"} key={room.id}>
-            {room.imageUrl?<img className="public-room-image" src={room.imageUrl} alt={`MARVIC Guesthouse room ${room.roomNumber}`} loading="lazy"/>:<div className="public-room-placeholder"><span>MARVIC</span><strong>ROOM {room.roomNumber}</strong><small>PHOTOGRAPH COMING SOON</small></div>}
+            {<img className="public-room-image" src={MARVIC_ROOM_PHOTO} alt={`MARVIC Guesthouse bedroom · Room ${room.roomNumber}`} loading="lazy"/> /* Same authentic bedroom photo is used for Rooms 1–10 until individual room photos are supplied. */}<div className="public-room-placeholder"><span>MARVIC</span><strong>ROOM {room.roomNumber}</strong><small>PHOTOGRAPH COMING SOON</small></div>}
             <div className="public-room-info"><div className="public-room-top"><span>ROOM {room.roomNumber}</span>{availableIds===null?(room.availabilityState==="AVAILABLE"?<small className="room-available">Available</small>:<small className="room-unavailable">{stateLabel}</small>):available?<small className="room-available">Available</small>:<small className="room-unavailable">{stateLabel}</small>}</div>
               <h4>{room.category.name}</h4><p>{room.description||room.category.description||"Room details and approved photographs will be added by the guesthouse."}</p>
               {unavailable&&room.nextAvailableDate&&room.availabilityState!=="HOUSEKEEPING"&&room.availabilityState!=="OUT_OF_SERVICE"&&<p className="room-next-free">Next available: <strong>{new Date(room.nextAvailableDate+"T12:00:00").toLocaleDateString("en-GH",{day:"numeric",month:"long",year:"numeric"})}</strong></p>}
