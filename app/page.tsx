@@ -129,8 +129,8 @@ export default function Home() {
 
     <section className="marvic-experience" aria-label="The MARVIC experience">
       <div className="experience-gallery marvic-motion-reveal">
-        <figure className="experience-bedroom"><Image src="https://raw.githubusercontent.com/mrallotey/marvic-hospitality/main/room.png" alt="Bedroom at MARVIC Guesthouse" fill sizes="(max-width: 760px) 50vw, 48vw" quality={68} loading="lazy" style={{objectFit:"cover"}}/><figcaption>YOUR ROOM · MARVIC GUESTHOUSE</figcaption></figure>
-        <figure className="experience-bathroom"><Image src="https://raw.githubusercontent.com/mrallotey/marvic-hospitality/main/marvic%20bathrom.png" alt="Bathroom at MARVIC Guesthouse" fill sizes="(max-width: 760px) 50vw, 38vw" quality={68} loading="lazy" style={{objectFit:"cover"}}/><figcaption>THE DETAILS · PRIVATE BATHROOM</figcaption></figure>
+        <figure className="experience-bedroom"><Image src="https://raw.githubusercontent.com/mrallotey/marvic-hospitality/main/room.png" alt="Bedroom at MARVIC Guesthouse" fill sizes="(max-width: 760px) 50vw, 48vw" quality={68} priority fetchPriority="high" style={{objectFit:"cover"}}/><figcaption>YOUR ROOM · MARVIC GUESTHOUSE</figcaption></figure>
+        <figure className="experience-bathroom"><Image src="https://raw.githubusercontent.com/mrallotey/marvic-hospitality/main/marvic%20bathrom.png" alt="Bathroom at MARVIC Guesthouse" fill sizes="(max-width: 760px) 50vw, 38vw" quality={68} priority fetchPriority="high" style={{objectFit:"cover"}}/><figcaption>THE DETAILS · PRIVATE BATHROOM</figcaption></figure>
       </div>
       <div className="experience-copy marvic-motion-reveal"><p className="eyebrow">THOUGHTFUL COMFORT</p><h2>Settle in.<br/><em>Slow down.</em></h2><p>A closer look at the spaces waiting for you at MARVIC — a comfortable bedroom and a private bathroom, presented just as they are.</p><a className="under-link" href="#reserve">Make a reservation enquiry <span>↗</span></a></div>
     </section>
