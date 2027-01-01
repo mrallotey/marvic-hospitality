@@ -1149,3 +1149,9 @@ body:has(.marvic-redesign)::-webkit-scrollbar{
   .marvic-online-bar .marvic-bar-order-submit{align-items:stretch;flex-direction:column}
   .marvic-online-bar .marvic-bar-order-submit button{width:100%}
 }
+
+/* Live public room availability */
+.room-next-free{margin:10px 0 0!important;padding:9px 11px;border-left:2px solid var(--marvic-accent,#a56b55);background:rgba(127,91,72,.08);font-size:.82rem;line-height:1.5;color:var(--marvic-ink,#292522)}
+.room-next-free strong{font-weight:700;color:var(--marvic-ink,#292522)}
+.public-room-info .room-unavailable{color:#a0443c}
+.public-room-info .room-available{color:#28734c}
