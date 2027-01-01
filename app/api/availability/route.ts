@@ -12,7 +12,7 @@ export async function GET(req:NextRequest) {
   const now=new Date();
   await prisma.booking.updateMany({where:{status:"PENDING_PAYMENT",holdExpiresAt:{lt:now}},data:{status:"EXPIRED"}});
   const rooms=await prisma.room.findMany({
-    where:{category:{active:true},status:{notIn:["MAINTENANCE","OUT_OF_SERVICE"]}},
+    where:{category:{active:true},status:{notIn:["MAINTENANCE","OUT_OF_SERVICE","CLEANING"]}},
     include:{
       category:{select:{id:true,name:true,description:true,nightlyRate:true,bedType:true}},
       bookings:{where:{
