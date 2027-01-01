@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 
 type RoomCategory={id:string;name:string;description:string|null;nightlyRate:string;bedType:string|null};
-type Room={id:string;roomNumber:string;description:string|null;imageUrl:string|null;amenities:string[];nightlyRate:string;category:RoomCategory};
+type Room={id:string;roomNumber:string;description:string|null;imageUrl:string|null;amenities:string[];nightlyRate:string;status:string;availabilityState:string;nextAvailableDate:string|null;category:RoomCategory};
 export function BookingWidget(){
   const [rooms,setRooms]=useState<Room[]>([]);
   const [availableIds,setAvailableIds]=useState<string[]|null>(null);
@@ -11,7 +11,7 @@ export function BookingWidget(){
   const [selectedRoomId,setSelectedRoomId]=useState("");
   const [name,setName]=useState("");const [phone,setPhone]=useState("");const [email,setEmail]=useState("");const [reference,setReference]=useState("");const [paymentMethod,setPaymentMethod]=useState("MOBILE_MONEY");
   const [busy,setBusy]=useState(false);const [notice,setNotice]=useState("");const [bookingCode,setBookingCode]=useState("");const [confirmedRoom,setConfirmedRoom]=useState("");
-  useEffect(()=>{fetch("/api/rooms",{cache:"no-store"}).then(r=>r.json()).then(d=>setRooms(d.rooms||[])).catch(()=>setNotice("Room details could not be loaded. Please refresh or contact the guesthouse."));},[]);
+  useEffect(()=>{let active=true;const loadRooms=()=>fetch("/api/rooms",{cache:"no-store"}).then(r=>r.json()).then(d=>{if(active)setRooms(d.rooms||[]);}).catch(()=>{if(active)setNotice("Room details could not be loaded. Please refresh or contact the guesthouse.");});loadRooms();const timer=window.setInterval(loadRooms,10000);const onFocus=()=>{if(document.visibilityState==="visible")loadRooms();};document.addEventListener("visibilitychange",onFocus);return()=>{active=false;window.clearInterval(timer);document.removeEventListener("visibilitychange",onFocus);};},[]);
   const selectedRoom=rooms.find(r=>r.id===selectedRoomId);
   const stayNights=checkIn&&checkOut?Math.max(0,Math.ceil((new Date(checkOut).getTime()-new Date(checkIn).getTime())/86400000)):0;
   const estimatedTotal=selectedRoom?Number(selectedRoom.nightlyRate)*stayNights:0;
@@ -50,12 +50,16 @@ export function BookingWidget(){
       <div className="room-catalogue-heading"><div><p className="eyebrow">THE MARVIC ROOMS</p><h3>Choose your room</h3></div><span>{rooms.length} rooms</span></div>
       <div className="public-room-grid">
         {rooms.map(room=>{
-          const available=availableIds?.includes(room.id)??false;
-          const unavailable=availableIds!==null&&!available;
+          const available=availableIds?.includes(room.id)??room.availabilityState==="AVAILABLE";
+          const unavailable=availableIds!==null?!available:room.availabilityState!=="AVAILABLE";
+          const stateLabel=room.availabilityState==="BOOKED"||room.availabilityState==="OCCUPIED"?"Booked":room.availabilityState==="HOUSEKEEPING"?"Housekeeping":room.availabilityState==="OUT_OF_SERVICE"?"Unavailable":"Available";
           return <article className={selectedRoomId===room.id?"public-room-card selected":"public-room-card"} key={room.id}>
             {room.imageUrl?<img className="public-room-image" src={room.imageUrl} alt={`MARVIC Guesthouse room ${room.roomNumber}`} loading="lazy"/>:<div className="public-room-placeholder"><span>MARVIC</span><strong>ROOM {room.roomNumber}</strong><small>PHOTOGRAPH COMING SOON</small></div>}
-            <div className="public-room-info"><div className="public-room-top"><span>ROOM {room.roomNumber}</span>{availableIds===null?<small>Check dates</small>:available?<small className="room-available">Available</small>:<small className="room-unavailable">Unavailable</small>}</div>
+            <div className="public-room-info"><div className="public-room-top"><span>ROOM {room.roomNumber}</span>{availableIds===null?(room.availabilityState==="AVAILABLE"?<small className="room-available">Available</small>:<small className="room-unavailable">{stateLabel}</small>):available?<small className="room-available">Available</small>:<small className="room-unavailable">{stateLabel}</small>}</div>
               <h4>{room.category.name}</h4><p>{room.description||room.category.description||"Room details and approved photographs will be added by the guesthouse."}</p>
+              {unavailable&&room.nextAvailableDate&&room.availabilityState!=="HOUSEKEEPING"&&room.availabilityState!=="OUT_OF_SERVICE"&&<p className="room-next-free">Next available: <strong>{new Date(room.nextAvailableDate+"T12:00:00").toLocaleDateString("en-GH",{day:"numeric",month:"long",year:"numeric"})}</strong></p>}
+              {room.availabilityState==="HOUSEKEEPING"&&<p className="room-next-free">Currently being prepared for guests.</p>}
+              {room.availabilityState==="OUT_OF_SERVICE"&&<p className="room-next-free">Temporarily unavailable. Please contact the guesthouse.</p>}
               {room.amenities?.length>0&&<div className="room-amenities">{room.amenities.map(a=><span key={a}>{a}</span>)}</div>}
               <div className="public-room-bottom"><strong>GHS {room.nightlyRate}<small> / night</small></strong><button type="button" disabled={availableIds===null||unavailable} onClick={()=>{setSelectedRoomId(room.id);setNotice("");}}> {selectedRoomId===room.id?"Selected":"Select room"} <span>↗</span></button></div>
             </div>
