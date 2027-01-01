@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 
-const MARVIC_ROOM_PHOTO="https://raw.githubusercontent.com/mrallotey/marvic-hospitality/main/room.png";
 type RoomCategory={id:string;name:string;description:string|null;nightlyRate:string;bedType:string|null};
 type Room={id:string;roomNumber:string;description:string|null;imageUrl:string|null;amenities:string[];nightlyRate:string;status:string;availabilityState:string;nextAvailableDate:string|null;category:RoomCategory};
 export function BookingWidget(){
@@ -50,24 +49,27 @@ export function BookingWidget(){
     </div>
     <div className="booking-details room-catalogue">
       <div className="room-catalogue-heading"><div><p className="eyebrow">THE MARVIC ROOMS</p><h3>Choose your room</h3></div><span>{rooms.length} rooms</span></div>
-      <div className="public-room-grid">
+      <div className="public-room-grid public-room-list">
         {rooms.map(room=>{
           const available=availableIds?.includes(room.id)??room.availabilityState==="AVAILABLE";
           const unavailable=availableIds!==null?!available:room.availabilityState!=="AVAILABLE";
-          const stateLabel=room.availabilityState==="BOOKED"||room.availabilityState==="OCCUPIED"?"Booked":room.availabilityState==="HOUSEKEEPING"?"Housekeeping":room.availabilityState==="OUT_OF_SERVICE"?"Unavailable":"Available";
-          return <article className={selectedRoomId===room.id?"public-room-card selected":"public-room-card"} key={room.id}>
-            <img className="public-room-image" src={MARVIC_ROOM_PHOTO} alt={`MARVIC Guesthouse bedroom · Room ${room.roomNumber}`} loading="lazy"/>
-            <div className="public-room-info"><div className="public-room-top"><span>ROOM {room.roomNumber}</span>{availableIds===null?(room.availabilityState==="AVAILABLE"?<small className="room-available">Available</small>:<small className="room-unavailable">{stateLabel}</small>):available?<small className="room-available">Available</small>:<small className="room-unavailable">{stateLabel}</small>}</div>
-              <h4>{room.category.name}</h4><p>{room.description||room.category.description||"Room details and approved photographs will be added by the guesthouse."}</p>
+          const stateLabel=availabilitySearched&&!availableIds?.includes(room.id)
+            ?"Unavailable for these dates"
+            :room.availabilityState==="BOOKED"||room.availabilityState==="OCCUPIED"?"Currently occupied"
+            :room.availabilityState==="HOUSEKEEPING"?"Being prepared"
+            :room.availabilityState==="OUT_OF_SERVICE"?"Temporarily unavailable":"Available now";
+          return <article className={selectedRoomId===room.id?"public-room-card public-room-row selected":"public-room-card public-room-row"} key={room.id}>
+            <div className="public-room-info">
+              <div className="public-room-top"><span>ROOM {room.roomNumber}</span><small className={available?"room-available":"room-unavailable"}>{stateLabel}</small></div>
+              <h4>{room.category.name}</h4>
               {unavailable&&room.nextAvailableDate&&room.availabilityState!=="HOUSEKEEPING"&&room.availabilityState!=="OUT_OF_SERVICE"&&<p className="room-next-free">Next available: <strong>{new Date(room.nextAvailableDate+"T12:00:00").toLocaleDateString("en-GH",{day:"numeric",month:"long",year:"numeric"})}</strong></p>}
               {room.availabilityState==="HOUSEKEEPING"&&<p className="room-next-free">Currently being prepared for guests.</p>}
               {room.availabilityState==="OUT_OF_SERVICE"&&<p className="room-next-free">Temporarily unavailable. Please contact the guesthouse.</p>}
-              {room.amenities?.length>0&&<div className="room-amenities">{room.amenities.map(a=><span key={a}>{a}</span>)}</div>}
-              <div className="public-room-bottom"><strong>GHS {room.nightlyRate}<small> / night</small></strong><button type="button" disabled={availableIds===null||unavailable} onClick={()=>{setSelectedRoomId(room.id);setNotice("");}}> {selectedRoomId===room.id?"Selected":"Select room"} <span>↗</span></button></div>
             </div>
+            <div className="public-room-bottom"><strong>GHS {room.nightlyRate}<small> / night</small></strong><button type="button" disabled={!availabilitySearched||unavailable} onClick={()=>{setSelectedRoomId(room.id);setNotice("");}}> {selectedRoomId===room.id?"Selected":"Choose room"} <span>↗</span></button></div>
           </article>;
         })}
-        {!rooms.length&&<p className="booking-hint">Room listings are being prepared. Please contact MARVIC Guesthouse for assistance.</p>}
+        {!rooms.length&&<p className="booking-hint">Room availability is being prepared. Please contact MARVIC Guesthouse for assistance.</p>}
       </div>
       {selectedRoom&&<div className="selected-room-form">
         <p className="eyebrow">YOUR SELECTED ROOM</p><h3>Room {selectedRoom.roomNumber} · GHS {selectedRoom.nightlyRate} per night</h3><div className="booking-summary"><span>{checkIn} → {checkOut}</span><span>{stayNights} night{stayNights===1?"":"s"} · {guests} guest{guests==="1"?"":"s"}</span><strong>Estimated total: GHS {estimatedTotal.toFixed(2)}</strong></div>
