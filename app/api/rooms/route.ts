@@ -34,7 +34,7 @@ export async function GET(){
     const nextAvailableDate=nextFreeDate(bookings,now);
     const availabilityState=operationalStatus==="MAINTENANCE"||operationalStatus==="OUT_OF_SERVICE"?"OUT_OF_SERVICE":operationalStatus==="CLEANING"?"HOUSEKEEPING":operationalStatus==="OCCUPIED"||currentBooking?"BOOKED":"AVAILABLE";
     return {
-      id:room.id,roomNumber:room.roomNumber,description:room.description,imageUrl:room.imageUrl,amenities:room.amenities,
+      id:room.id,description:room.description,imageUrl:room.imageUrl,amenities:room.amenities,
       nightlyRate:(room.nightlyRate??room.category.nightlyRate).toString(),
       status:operationalStatus,availabilityState,nextAvailableDate,
       category:{...room.category,nightlyRate:room.category.nightlyRate.toString()}
