@@ -119,10 +119,10 @@ export default function Home() {
     <section className="marvic-choice-section" id="rooms">
       <div className="marvic-section-heading marvic-motion-reveal"><div><p className="eyebrow">A ROOM FOR YOUR STAY</p><h2>Choose the room.<br/><em>Make it yours.</em></h2></div><p>See which rooms are free for your dates, compare the nightly rates and request your stay in a few simple steps.</p></div>
       <div className="marvic-rate-cards">
-        <article className="marvic-rate-card marvic-motion-reveal"><span>ROOMS 01—05</span><strong>GHS 200</strong><small>PER ROOM · PER NIGHT</small><a href="#reserve">Explore availability <b>↗</b></a></article>
-        <article className="marvic-rate-card featured marvic-motion-reveal"><span>ROOMS 06—10</span><strong>GHS 250</strong><small>PER ROOM · PER NIGHT</small><a href="#reserve">Explore availability <b>↗</b></a></article>
+        <article className="marvic-rate-card marvic-motion-reveal"><span>STANDARD ROOM RATE</span><strong>GHS 200</strong><small>PER ROOM · PER NIGHT</small><a href="#reserve">Explore availability <b>↗</b></a></article>
+        <article className="marvic-rate-card featured marvic-motion-reveal"><span>SPACIOUS ROOM RATE</span><strong>GHS 250</strong><small>PER ROOM · PER NIGHT</small><a href="#reserve">Explore availability <b>↗</b></a></article>
       </div>
-      <div className="marvic-booking-intro marvic-motion-reveal"><div><p className="eyebrow">YOUR STAY STARTS HERE</p><h3>Check dates.<br/><em>Select your room.</em></h3></div><p>Choose your dates to see live room availability. No need to browse ten room photographs — simply select an available room and send your reservation request.</p></div>
+      <div className="marvic-booking-intro marvic-motion-reveal"><div><p className="eyebrow">YOUR STAY STARTS HERE</p><h3>Check dates.<br/><em>Select your room.</em></h3></div><p>Choose your dates to see live room availability. No need to browse individual room numbers or photographs — choose a room category and send your reservation request. Room allocation is handled privately by the guesthouse.</p></div>
       <BookingWidget/>
       <BookingLookup/>
     </section>
