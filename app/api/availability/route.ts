@@ -23,7 +23,7 @@ export async function GET(req:NextRequest) {
     orderBy:{roomNumber:"asc"}
   });
   const availableRooms=rooms.filter(room=>room.bookings.length===0).map(({bookings,...room})=>({
-    id:room.id,roomNumber:room.roomNumber,description:room.description,imageUrl:room.imageUrl,amenities:room.amenities,nightlyRate:(room.nightlyRate??room.category.nightlyRate).toString(),
+    id:room.id,description:room.description,imageUrl:room.imageUrl,amenities:room.amenities,nightlyRate:(room.nightlyRate??room.category.nightlyRate).toString(),
     category:{...room.category,nightlyRate:room.category.nightlyRate.toString()}
   }));
   return NextResponse.json({checkIn:parsed.data.checkIn,checkOut:parsed.data.checkOut,rooms:availableRooms},{headers:{"Cache-Control":"no-store"}});
