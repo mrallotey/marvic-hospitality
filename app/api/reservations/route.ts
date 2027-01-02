@@ -48,7 +48,7 @@ export async function POST(req:NextRequest) {
         holdExpiresAt:input.paymentMethod==="CASH"?null:new Date(Date.now()+15*60*1000)
       }});
       await tx.payment.create({data:{bookingId:created.id,amount:total,method:input.paymentMethod,reference:input.paymentMethod==="MOBILE_MONEY"?(input.momoReference||null):"PAY ON ARRIVAL",status:"PENDING"}});
-      return {bookingCode:code,roomNumber:room.roomNumber,roomName:room.category.name,nightlyRate:nightlyRate.toString(),totalAmount:total.toString(),currency:"GHS",holdExpiresAt:created.holdExpiresAt};
+      return {bookingCode:code,roomName:room.category.name,nightlyRate:nightlyRate.toString(),totalAmount:total.toString(),currency:"GHS",holdExpiresAt:created.holdExpiresAt};
     },{isolationLevel:"Serializable"});
     try{const recipients=await prisma.user.findMany({where:{active:true},select:{id:true}});if(recipients.length)await prisma.notification.createMany({data:recipients.map(user=>({recipientId:user.id,title:"New booking request",message:booking.bookingCode+" · "+booking.roomName+" / Room "+booking.roomNumber+" · "+input.fullName+" · Payment awaiting verification"}))});}catch(notificationError){console.error("Booking notification delivery failed",notificationError);}
     return NextResponse.json({ok:true,...booking,message:input.paymentMethod==="CASH"?"Your room request is recorded. Please pay cash at the guesthouse; staff will confirm the reservation after receiving payment.":"Your selected room is temporarily held for 15 minutes. The guesthouse must verify the Mobile Money payment before confirming your reservation."},{status:201});
